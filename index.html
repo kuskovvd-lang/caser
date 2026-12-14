@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Meme Grader</title>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <style>
 .big{transform:scale(1.5);margin:30px auto 40px;transition:.3s}
 @keyframes shakeBox{0%,100%{transform:scale(1.5) rotate(0)}20%{transform:scale(1.6) rotate(-6deg)}40%{transform:scale(1.6) rotate(6deg)}60%{transform:scale(1.55) rotate(-4deg)}80%{transform:scale(1.55) rotate(4deg)}}
@@ -21,14 +21,14 @@
 .up-pin{width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:14px solid #f59e0b;margin:0 auto}
 .up-cols{display:flex;gap:14px;margin-top:15px;flex-wrap:wrap}
 .up-col{flex:1;min-width:260px;background:#1a1c29;padding:12px;border-radius:12px;max-height:260px;overflow-y:auto;border:1px solid #2a2d3d}
-.up-row{display:flex;justify-content:space-between;align-items:center;background:#252838;padding:8px 10px;margin-bottom:6px;border-radius:8px;cursor:pointer;font-size:13px;border-left:4px solid gray}
-.up-row:hover{background:#32364a}
+.up-row{display:flex;justify-content:space-between;align-items:center;background:#252838;padding:10px;margin-bottom:6px;border-radius:8px;cursor:pointer;font-size:13px;border-left:4px solid gray;user-select:none}
+.up-row:active{background:#4b5563}
 .no-img{width:86px;height:86px;border-radius:8px;margin-bottom:6px;background:#252838;display:flex;justify-content:center;align-items:center;font-size:32px}
 </style>
 </head>
 <body>
 <header><div class="logo">⚡ MEME GRADER</div><div>💰 <b id="bal">0</b> <button onclick="bal+=7000;upd()" style="width:auto;padding:5px 10px;background:var(--grn);margin-left:8px">+7000</button></div></header>
-<nav><button class="nav-btn active" onclick="tab('cases',this)">💼 Кейсы</button><button class="nav-btn" onclick="tab('up',this)">⚡ Апгрейд</button><button class="nav-btn" onclick="tab('inv',this)">🎒 Инвентарь (<span id="inv-c">0</span>)</button></nav>
+<nav><button class="nav-btn active" onclick="tab('cases',this)">💼 Кейсы</button><button class="nav-btn" onclick="tab('up',this);if(typeof renderUpgrader==='function')renderUpgrader()">⚡ Апгрейд</button><button class="nav-btn" onclick="tab('inv',this)">🎒 Инвентарь (<span id="inv-c">0</span>)</button></nav>
 <div id="cases" class="tab active">
 <div id="list-view"><div class="grid" id="grid"></div></div>
 <div id="insp-view" class="inspect">
@@ -47,7 +47,7 @@
 <div class="up-slot" id="up-my"><span style="color:#9ca3af;font-size:13px">Выбери свой мем</span></div>
 <div>
 <div class="up-wheel-wrap"><div class="up-wheel" id="up-wheel"><div class="up-inner"><span id="up-pct">0%</span><small style="font-size:10px;color:#9ca3af">ШАНС</small></div></div><div class="up-pin-box" id="up-pin"><div class="up-pin"></div></div></div>
-<button id="up-go" onclick="doUpgrade()" style="margin-top:14px;padding:10px 20px" disabled>АПГРЕЙД!</button>
+<button id="up-go" onclick="if(typeof doUpgrade==='function')doUpgrade()" style="margin-top:14px;padding:10px 20px">АПГРЕЙД!</button>
 <div id="up-msg" style="margin-top:8px;font-weight:bold;font-size:13px;min-height:18px"></div>
 </div>
 <div class="up-slot" id="up-tg"><span style="color:#9ca3af;font-size:13px">Выбери цель</span></div>
@@ -58,8 +58,8 @@
 </div>
 </div>
 <div id="inv" class="tab"><h2>🎒 Твои мемы</h2><div class="drop-grid" id="inv-grid"></div></div>
-<script src="script.js?v=8"></script>
-<script src="upgrade.js?v=2"></script>
+<script src="script.js?v=10"></script>
+<script src="upgrade.js?v=10"></script>
 </body>
 </html>
 
