@@ -1,36 +1,28 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Meme Grader</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <div class="logo">⚡ MEME GRADER</div>
-  <div>💰 <b id="bal">0</b> <button onclick="bal+=7000;upd()" style="width:auto;padding:5px 10px;background:var(--grn);margin-left:8px">+7000</button></div>
-</header>
-<nav>
-  <button class="nav-btn active" onclick="tab('cases',this)">💼 Кейсы</button>
-  <button class="nav-btn" onclick="tab('up',this)">⚡ Апгрейд</button>
-  <button class="nav-btn" onclick="tab('inv',this)">🎒 Инвентарь (<span id="inv-c">0</span>)</button>
-</nav>
+<header><div class="logo">⚡ MEME GRADER</div><div>💰 <b id="bal">0</b> <button onclick="bal+=7000;upd()" style="width:auto;padding:5px 10px;background:var(--grn);margin-left:8px">+7000</button></div></header>
+<nav><button class="nav-btn active" onclick="tab('cases',this)">💼 Кейсы</button><button class="nav-btn" onclick="tab('up',this)">⚡ Апгрейд</button><button class="nav-btn" onclick="tab('inv',this)">🎒 Инвентарь (<span id="inv-c">0</span>)</button></nav>
 <div id="cases" class="tab active">
-  <div id="lv"><div class="grid" id="grid"></div></div>
-  <div id="iv" class="inspect">
-    <div style="display:flex;justify-content:space-between"><button onclick="back()" style="width:auto;padding:6px 12px;background:#252838">← Назад</button><span id="itp" style="color:#9ca3af;font-size:12px"></span></div>
-    <h2 id="inm"></h2>
-    <div id="ist"><div id="iar" class="big"></div><div class="modes"><button class="mode-b active" id="mn" onclick="mode('n')">🎬 Обычный</button><button class="mode-b" id="mf" onclick="mode('f')">⚡ Быстрый</button></div></div>
-    <div class="rw" id="rw"><div class="rp"></div><div class="rt" id="rt"></div></div>
-    <div id="res" style="margin:10px 0;font-weight:bold"></div>
-    <div style="max-width:300px;margin:0 auto"><button id="ob" onclick="spin()">ОТКРЫТЬ</button></div>
-    <h4 style="margin:22px 0 8px;color:#9ca3af">Содержимое кейса (шансы CS-стиля):</h4>
-    <div class="dg" id="dl"></div>
-  </div>
+<div id="list-view"><div class="grid" id="grid"></div></div>
+<div id="insp-view" class="inspect">
+<div style="display:flex;justify-content:space-between"><button onclick="back()" style="width:auto;padding:6px 12px;background:#252838">← Назад</button><span id="i-type" style="color:#9ca3af;font-size:12px"></span></div>
+<h2 id="i-name"></h2>
+<div id="i-stage"><div id="i-art" class="big"></div><div class="modes"><button class="mode-b active" id="m-norm" onclick="mode('norm')">🎬 Обычный</button><button class="mode-b" id="m-fast" onclick="mode('fast')">⚡ Быстрый</button></div></div>
+<div class="r-win" id="r-win"><div class="r-ptr"></div><div class="r-trk" id="r-trk"></div></div>
+<div id="res" style="margin:10px 0;font-weight:bold"></div>
+<div style="max-width:300px;margin:0 auto"><button id="open-btn" onclick="spin()">ОТКРЫТЬ</button></div>
+<h4 style="margin:22px 0 8px;color:#9ca3af">Содержимое кейса (шансы CS-стиля):</h4>
+<div class="drop-grid" id="drop-list"></div>
+</div>
 </div>
 <div id="up" class="tab"><h2>⚡ Апгрейдер в разработке</h2></div>
-<div id="inv" class="tab"><h2>🎒 Твои мемы</h2><div class="dg" id="ig"></div></div>
+<div id="inv" class="tab"><h2>🎒 Твои мемы</h2><div class="drop-grid" id="inv-grid"></div></div>
 <script src="script.js"></script>
 </body>
 </html>
