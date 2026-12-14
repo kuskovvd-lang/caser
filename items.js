@@ -13,7 +13,7 @@ function mkSet(pfx, p0, p1, p2, p3, p4, p5) {
   var wt = new Array(22, 26, 25, 20, 6, 1);
   var prices = new Array(p0, p1, p2, p3, p4, p5);
   return prices.map(function(pr, i) {
-    return {n: pfx + ' (' + r[i] + ')', rar: r[i], img: '', p: pr, c: cl[i], w: wt[i]};
+    return {n: pfx + ' (' + r.at(i) + ')', rar: r.at(i), img: '', p: pr, c: cl.at(i), w: wt.at(i)};
   });
 }
 
@@ -84,7 +84,9 @@ function renderInvGrid() {
 }
 
 function init() {
-  var g = document.getElementById('grid'); g.innerHTML = '';
+  var g = document.getElementById('grid');
+  if (!g) return;
+  g.innerHTML = '';
   list.forEach(function(c) {
     var card = document.createElement('div'); card.className = 'card'; card.style.borderColor = c.c;
     card.onclick = function() { insp(c.id); };
