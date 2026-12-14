@@ -16,21 +16,23 @@ button:disabled{background:#374151;color:#9ca3af;cursor:not-allowed}
 .box-art{width:110px;height:75px;margin:10px auto;background:#b45309;border:3px solid #78350f;border-radius:6px;position:relative}
 .hole{position:absolute;background:#1c1917;border-radius:50%}
 .h1{width:14px;height:14px;top:15px;left:18px}.h2{width:10px;height:10px;top:42px;left:35px}.h3{width:16px;height:12px;top:25px;right:18px}
-.flap{position:absolute;top:-10px;left:-3px;right:-3px;height:12px;background:#d97706;border:2px solid #78350f;transition:.6s;transform-origin:bottom}
-.wood-art{width:122px;height:78px;margin:12px auto;border:4px solid #3e1f08;border-radius:5px;position:relative;box-shadow:inset 0 0 14px rgba(0,0,0,.85),0 6px 14px rgba(0,0,0,.5);background:repeating-linear-gradient(90deg,rgba(45,20,5,.18) 0,rgba(45,20,5,.18) 2px,transparent 2px,transparent 9px),repeating-linear-gradient(0deg,#7c471b 0,#633510 17px,#2b1504 17px,#2b1504 19px)}
-.wood-art::before{content:'🌿';position:absolute;top:-13px;left:8px;font-size:16px;transform:rotate(-25deg);z-index:2;filter:drop-shadow(0 2px 2px #000)}
-.wood-art::after{content:'🍃';position:absolute;bottom:-6px;right:-8px;font-size:15px;transform:rotate(15deg);z-index:2;filter:drop-shadow(0 2px 2px #000)}
-.wood-plank{position:absolute;top:50%;left:-5px;right:-5px;height:13px;background:repeating-linear-gradient(90deg,#8c5222 0,#703d14 25px);border:2px solid #3e1f08;transform:translateY(-50%) rotate(-23deg);box-shadow:0 2px 5px rgba(0,0,0,.6)}
-.wood-plank::before,.wood-plank::after{content:'';position:absolute;top:3px;width:4px;height:4px;background:#1c1917;border-radius:50%;box-shadow:0 0 1px #d97706}
+.flap{position:absolute;top:-10px;left:-3px;right:-3px;height:12px;background:#d97706;border:2px solid #78350f;transition:.5s;transform-origin:bottom}
+.wood-art{width:124px;height:80px;margin:14px auto;border:4px solid #3b1d06;border-radius:6px;position:relative;box-shadow:inset 0 0 16px rgba(0,0,0,.9),0 6px 14px rgba(0,0,0,.6);background:repeating-linear-gradient(90deg,rgba(30,12,2,.25) 0,rgba(30,12,2,.25) 2px,transparent 2px,transparent 8px),repeating-linear-gradient(0deg,#8c5220 0,#6b3b12 18px,#291303 18px,#291303 20px)}
+.wood-art::before{content:'🌿';position:absolute;top:-14px;left:6px;font-size:18px;transform:rotate(-25deg);z-index:3}
+.wood-art::after{content:'🍃';position:absolute;bottom:-6px;right:-8px;font-size:16px;transform:rotate(15deg);z-index:3}
+.wood-plank{position:absolute;top:50%;left:-5px;right:-5px;height:14px;background:linear-gradient(180deg,#a36229,#703e14);border:2px solid #3b1d06;transform:translateY(-50%) rotate(-23deg);box-shadow:0 3px 6px rgba(0,0,0,.7);z-index:2}
+.wood-plank::before,.wood-plank::after{content:'';position:absolute;top:3px;width:5px;height:5px;background:#fbbf24;border-radius:50%;box-shadow:0 0 2px #000}
 .wood-plank::before{left:6px}.wood-plank::after{right:6px}
-.wood-lid{position:absolute;top:-12px;left:-4px;right:-4px;height:13px;background:linear-gradient(180deg,#9a5b26,#6b3a12);border:3px solid #3e1f08;border-radius:3px 3px 0 0;transition:.6s;transform-origin:bottom}
+.wood-lid{position:absolute;top:-13px;left:-4px;right:-4px;height:14px;background:linear-gradient(180deg,#a8662c,#6b3b12);border:3px solid #3b1d06;border-radius:4px 4px 0 0;transition:.5s;transform-origin:bottom;z-index:2}
 .cont-art{width:130px;height:75px;margin:10px auto;border:3px solid #fff;border-radius:6px;position:relative;overflow:hidden;display:flex}
-.door{width:50%;height:100%;border:1px solid rgba(0,0,0,.4);transition:.7s;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0,rgba(0,0,0,.2) 4px,transparent 4px,transparent 10px)}
+.door{width:50%;height:100%;border:1px solid rgba(0,0,0,.4);transition:.6s;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0,rgba(0,0,0,.2) 4px,transparent 4px,transparent 10px)}
 .door-l{transform-origin:left}.door-r{transform-origin:right}
 .code-tag{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#0f1016;padding:2px 6px;font-size:10px;font-weight:bold;border-radius:4px}
-.open .flap,.open .wood-lid{transform:rotateX(130deg)}
-.open .door-l{transform:perspective(400px) rotateY(-45deg)}
-.open .door-r{transform:perspective(400px) rotateY(45deg)}
+@keyframes shake{0%,100%{transform:scale(1.5) rotate(0)}25%{transform:scale(1.55) rotate(-4deg)}75%{transform:scale(1.55) rotate(4deg)}}
+.open{animation:shake .35s ease}
+.open .flap,.open .wood-lid{transform:translateY(-14px) rotate(-18deg) !important}
+.open .door-l{transform:translateX(-22px) !important}
+.open .door-r{transform:translateX(22px) !important}
 .open .code-tag{opacity:0}
 .big{transform:scale(1.5);margin:30px auto 40px}
 .inspect{display:none;background:#161824;border:2px solid #2a2d3d;border-radius:16px;padding:20px}
