@@ -1,0 +1,102 @@
+var bal=0,inv=[],lock=false,cur=null,md='norm',CD=3600000;
+var woodItems=[
+{n:'Саженец Кринжа',rar:'Ширпотреб',img:'images.jpeg',p:2200,c:'#b0c3d9',w:22},
+{n:'Дуб-Дубыч',rar:'Промышленное',img:'images (1).jpeg',p:3800,c:'#5e98d9',w:26},
+{n:'Берёзовый Флекс',rar:'Армейское',img:'images (2).jpeg',p:5500,c:'#4b69ff',w:25},
+{n:'Мудрый Демотиватор',rar:'Запрещённое',img:'demotivatorium_ru__206811.jpg',p:8500,c:'#8847ff',w:20},
+{n:'Древний Энт',rar:'Засекреченное',img:'7ad01080c39fef989aa8fab062401645.jpg',p:18000,c:'#d32ce6',w:6},
+{n:'Мировое Древо',rar:'Тайное',img:'5e6c941b0231c57db39d26b24716b444.jpg',p:45000,c:'#eb4b4b',w:1}
+];
+var list=[
+{id:'free',n:'Коробка с мемами',t:'box',p:0,c:'#10b981',items:[]},
+{id:'c1',n:'Базовый',t:'cont',p:500,c:'#3b82f6',bg:'#1e3a8a',cd:'MG-01',items:[]},
+{id:'c2',n:'Редкий',t:'cont',p:1200,c:'#8b5cf6',bg:'#4c1d95',cd:'MG-02',items:[]},
+{id:'c3',n:'Элитный',t:'cont',p:2500,c:'#ec4899',bg:'#831843',cd:'MG-03',items:[]},
+{id:'c4',n:'Мажор',t:'cont',p:3800,c:'#f59e0b',bg:'#78350f',cd:'MG-04',items:[]},
+{id:'c5',n:'Секретный',t:'cont',p:5000,c:'#ef4444',bg:'#7f1d1d',cd:'MG-05',items:[]},
+{id:'wood',n:'Деревянный ящик',t:'wood',p:7000,c:'#d97706',items:woodItems}
+];
+function upd(){
+document.getElementById('bal').innerText=bal;document.getElementById('inv-c').innerText=inv.length;
+var ig=document.getElementById('inv-grid');ig.innerHTML='';
+inv.forEach(function(it,idx){
+var d=document.createElement('div');d.className='drop-card';d.style.borderColor=it.c;
+var im=document.createElement('img');im.className='m-img';im.src=it.img;
+var rt=document.createElement('div');rt.className='rar-tag';rt.style.color=it.c;rt.innerText=it.rar;
+var t=document.createElement('div');t.innerText=it.n;
+var b=document.createElement('button');b.style.cssText='padding:5px;font-size:11px;margin-top:5px;background:#374151';b.innerText='Продать '+it.p+'💰';
+b.onclick=function(){bal+=it.p;inv.splice(idx,1);upd()};
+d.appendChild(im);d.appendChild(rt);d.appendChild(t);d.appendChild(b);ig.appendChild(d);
+});
+}
+function tab(id,b){if(lock)return;document.querySelectorAll('.tab,.nav-btn').forEach(function(x){x.classList.remove('active')});document.getElementById(id).classList.add('active');b.classList.add('active');upd()}
+function art(c,big){
+var d=document.createElement('div');if(big)d.id='big-box';
+if(c.t==='box'){d.className='box-art';['flap','hole h1','hole h2','hole h3'].forEach(function(k){var s=document.createElement('div');s.className=k;d.appendChild(s)})}
+else if(c.t==='wood'){d.className='wood-art';['wood-lid','wood-plank'].forEach(function(k){var s=document.createElement('div');s.className=k;d.appendChild(s)})}
+else{d.className='cont-art';d.style.borderColor=c.c;['door door-l','door door-r'].forEach(function(k){var s=document.createElement('div');s.className=k;s.style.backgroundColor=c.bg;d.appendChild(s)});var tg=document.createElement('div');tg.className='code-tag';tg.style.color=c.c;tg.innerText=c.cd;d.appendChild(tg)}
+return d;
+}
+function init(){
+var g=document.getElementById('grid');g.innerHTML='';
+list.forEach(function(c){
+var card=document.createElement('div');card.className='card';card.style.borderColor=c.c;card.onclick=function(){insp(c.id)};
+card.appendChild(art(c,false));var t=document.createElement('h3');t.innerText=c.n;card.appendChild(t);
+var p=document.createElement('div');p.id='p-'+c.id;p.style.cssText='color:#10b981;font-weight:bold';p.innerText=c.p===0?'БЕСПЛАТНО':c.p+' 💰';card.appendChild(p);g.appendChild(card);
+});timer();
+}
+function insp(id){
+if(lock)return;cur=id;var c=list.find(function(x){return x.id===id});
+document.getElementById('list-view').style.display='none';document.getElementById('insp-view').style.display='block';
+document.getElementById('i-name').innerText=c.n;document.getElementById('i-type').innerText=c.t==='box'?'БЕСПЛАТНЫЙ ДРОП':(c.t==='wood'?'ДЕРЕВЯННЫЙ КЕЙС':'КОНТЕЙНЕР');
+var a=document.getElementById('i-art');a.innerHTML='';a.appendChild(art(c,true));
+document.getElementById('i-stage').style.display='block';document.getElementById('r-win').style.display='none';document.getElementById('res').innerText='';
+var dl=document.getElementById('drop-list');dl.innerHTML='';
+if(c.items.length===0){dl.innerText='Мемы скоро добавятся...'}
+else{c.items.forEach(function(it){var dc=document.createElement('div');dc.className='drop-card';dc.style.borderColor=it.c;var im=document.createElement('img');im.className='m-img';im.src=it.img;var rt=document.createElement('div');rt.className='rar-tag';rt.style.color=it.c;rt.innerText=it.rar;var nm=document.createElement('div');nm.innerText=it.n;var pr=document.createElement('b');pr.style.color='#10b981';pr.innerText=it.p+' 💰 ('+it.w+'%)';dc.appendChild(im);dc.appendChild(rt);dc.appendChild(nm);dc.appendChild(pr);dl.appendChild(dc)})}
+timer();
+}
+function back(){if(lock)return;cur=null;document.getElementById('insp-view').style.display='none';document.getElementById('list-view').style.display='block';timer()}
+function mode(m){if(lock)return;md=m;document.getElementById('m-norm').classList.toggle('active',m==='norm');document.getElementById('m-fast').classList.toggle('active',m==='fast')}
+function timer(){
+var last=localStorage.getItem('mg_t'),rem=0;
+if(last){var d=Date.now()-parseInt(last);if(d<CD)rem=CD-d}
+var ts='';if(rem>0){var m=Math.floor(rem/60000),s=Math.floor((rem%60000)/1000);ts=(m<10?'0'+m:m)+':'+(s<10?'0'+s:s)}
+var p=document.getElementById('p-free');if(p)p.innerText=rem>0?'⏳ '+ts:'БЕСПЛАТНО (1 раз/ч)';
+if(cur){
+var c=list.find(function(x){return x.id===cur}),btn=document.getElementById('open-btn');
+if(lock){btn.disabled=true;btn.innerText='ОТКРЫВАЕМ...';return}
+if(c.id==='free'){btn.disabled=rem>0;btn.innerText=rem>0?'⏳ ЖДАТЬ '+ts:'ОТКРЫТЬ БЕСПЛАТНО';btn.style.background=rem>0?'#374151':'var(--grn)'}
+else{btn.disabled=false;btn.innerText='ОТКРЫТЬ ЗА '+c.p+' 💰';btn.style.background='var(--acc)'}
+}
+}
+setInterval(timer,1000);
+function spin(){
+if(lock||!cur)return;var c=list.find(function(x){return x.id===cur});
+if(c.id==='free'){var last=localStorage.getItem('mg_t');if(last&&Date.now()-parseInt(last)<CD)return;localStorage.setItem('mg_t',Date.now())}
+else{if(bal<c.p){alert('Мало монет!');return}bal-=c.p;upd()}
+lock=true;timer();document.getElementById('res').innerText='Открываем...';
+var b=document.getElementById('bb');if(b)b.classList.add('open');
+setTimeout(function(){
+document.getElementById('i-stage').style.display='none';
+var w=document.getElementById('r-win'),trk=document.getElementById('r-trk');
+w.style.display='block';trk.innerHTML='';trk.style.transition='none';trk.style.transform='translateX(0)';
+var winItem=null;
+if(c.items.length>0){var tot=c.items.reduce(function(s,x){return s+x.w},0),r=Math.random()*tot;for(var k=0;k<c.items.length;k++){if(r<c.items[k].w){winItem=c.items[k];break}r-=c.items[k].w}}
+var cols=['#b0c3d9','#5e98d9','#4b69ff','#8847ff','#d32ce6','#eb4b4b'];
+for(var i=0;i<35;i++){
+var it=document.createElement('div');it.className='r-itm';
+if(c.items.length>0){var obj=(i===28)?winItem:c.items[Math.floor(Math.random()*c.items.length)];it.style.borderBottom='4px solid '+obj.c;var im=document.createElement('img');im.className='m-img';im.src=obj.img;var sm=document.createElement('small');sm.innerText=obj.n;it.appendChild(im);it.appendChild(sm)}
+else{it.style.borderBottom='4px solid '+cols[i%6];var ic=document.createElement('b');ic.style.fontSize='32px';ic.innerText='❓';var sm=document.createElement('small');sm.innerText='#'+(i+1);it.appendChild(ic);it.appendChild(sm)}
+trk.appendChild(it);
+}
+var dur=md==='fast'?1.2:4;
+setTimeout(function(){var off=(28*135)-(w.offsetWidth/2)+67;trk.style.transition='transform '+dur+'s cubic-bezier(.15,.85,.25,1)';trk.style.transform='translateX(-'+off+'px)'},50);
+setTimeout(function(){
+if(winItem){inv.push(winItem);upd();var rb=document.getElementById('res');rb.innerText='🎉 ['+winItem.rar+'] '+winItem.n+' ('+winItem.p+' 💰) ';var sb=document.createElement('button');sb.style.cssText='width:auto;padding:5px 10px;font-size:12px;background:var(--grn);margin-left:8px';sb.innerText='Продать';sb.onclick=function(){bal+=winItem.p;inv.pop();upd();rb.innerText='Продано за '+winItem.p+' 💰'};rb.appendChild(sb)}
+else{document.getElementById('res').innerText='✨ Открыто! (Скоро добавим мемы)'}
+lock=false;timer();
+},dur*1000+100);
+},md==='fast'?400:800);
+}
+init();upd();
