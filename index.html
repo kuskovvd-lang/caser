@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Meme Grader</title>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <style>
 .big{transform:scale(1.5);margin:30px auto 40px;transition:.3s}
 @keyframes shakeBox{0%,100%{transform:scale(1.5) rotate(0)}20%{transform:scale(1.6) rotate(-6deg)}40%{transform:scale(1.6) rotate(6deg)}60%{transform:scale(1.55) rotate(-4deg)}80%{transform:scale(1.55) rotate(4deg)}}
@@ -25,13 +25,13 @@
 <div id="i-stage"><div id="i-art" class="big"></div><div class="modes"><button class="mode-b active" id="m-norm" onclick="mode('norm')">🎬 Обычный</button><button class="mode-b" id="m-fast" onclick="mode('fast')">⚡ Быстрый</button></div></div>
 <div class="r-win" id="r-win"><div class="r-ptr"></div><div class="r-trk" id="r-trk"></div></div>
 <div id="res" style="margin:10px 0;font-weight:bold"></div>
-<div style="max-width:300px;margin:0 auto"><button id="ob" onclick="spin()">ОТКРЫТЬ</button></div>
+<div style="max-width:300px;margin:0 auto"><button id="open-btn" onclick="spin()">ОТКРЫТЬ</button></div>
 <h4 style="margin:22px 0 8px;color:#9ca3af">Содержимое кейса (шансы CS-стиля):</h4>
-<div class="dg" id="dl"></div>
+<div class="drop-grid" id="drop-list"></div>
 </div>
 </div>
 <div id="up" class="tab"><h2>⚡ Апгрейдер в разработке</h2></div>
-<div id="inv" class="tab"><h2>🎒 Твои мемы</h2><div class="dg" id="ig"></div></div>
+<div id="inv" class="tab"><h2>🎒 Твои мемы</h2><div class="drop-grid" id="inv-grid"></div></div>
 <script src="script.js"></script>
 </body>
 </html>
