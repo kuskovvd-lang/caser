@@ -1,252 +1,130 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Meme Grader</title>
 <style>
-:root{--bg:#0f1016;--card:#1a1c29;--accent:#7c3aed;--hover:#6d28d9;--text:#fff;--green:#10b981;--red:#ef4444}
-*{box-sizing:border-box;font-family:'Segoe UI',sans-serif}
-body{background:var(--bg);color:var(--text);margin:0;text-align:center}
+:root{--bg:#0f1016;--card:#1a1c29;--acc:#7c3aed;--txt:#fff;--grn:#10b981}
+*{box-sizing:border-box;font-family:sans-serif}
+body{background:var(--bg);color:var(--txt);margin:0;text-align:center}
 header{background:var(--card);padding:15px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #2a2d3d}
-.logo{font-size:22px;font-weight:900;background:linear-gradient(90deg,#a78bfa,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:flex;align-items:center;gap:8px}
-.logo-icon{-webkit-text-fill-color:initial;font-size:24px}
-.balance-box{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:bold}
+.logo{font-size:20px;font-weight:900;color:#a78bfa}
 nav{display:flex;justify-content:center;gap:8px;margin:15px 0}
-button{background:var(--accent);color:#fff;border:none;padding:12px 18px;border-radius:8px;cursor:pointer;font-size:15px;font-weight:bold;transition:.2s;width:100%}
-button:hover:not(:disabled){background:var(--hover);transform:scale(1.02)}
-button:disabled{background:#374151;color:#9ca3af;cursor:not-allowed;transform:none}
+button{background:var(--acc);color:#fff;border:none;padding:12px;border-radius:8px;cursor:pointer;font-weight:bold;width:100%;font-size:15px}
+button:disabled{background:#374151;color:#9ca3af;cursor:not-allowed}
 .nav-btn{background:var(--card);border:1px solid #374151;width:auto}
-.nav-btn.active{background:var(--accent);border-color:var(--accent)}
-.tab{display:none;max-width:950px;margin:0 auto;padding:15px}
+.nav-btn.active{background:var(--acc)}
+.tab{display:none;max-width:900px;margin:0 auto;padding:15px}
 .tab.active{display:block}
-.cases-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:15px;margin-top:15px}
-.case-card{background:var(--card);border:2px solid #2a2d3d;border-radius:16px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:.2s}
-.case-card:hover{transform:translateY(-5px);box-shadow:0 8px 20px rgba(0,0,0,.5)}
-.case-title{font-size:17px;font-weight:bold;margin:8px 0 4px}
-.case-price-tag{font-size:14px;font-weight:bold;color:#10b981;margin-top:6px}
-.cardboard-wrap{width:130px;height:95px;margin:12px auto;position:relative;perspective:600px}
-.cb-body{width:100%;height:75px;position:absolute;bottom:0;background:linear-gradient(135deg,#c28e5c 0%,#9c6b3e 100%);border:2px solid #6e4723;border-radius:4px;box-shadow:inset 0 -8px 15px rgba(0,0,0,.4),0 6px 12px rgba(0,0,0,.5);overflow:hidden}
-.cb-tape{position:absolute;top:0;left:50%;transform:translateX(-50%);width:22px;height:28px;background:rgba(245,222,179,.45);border-left:1px dashed rgba(0,0,0,.2);border-right:1px dashed rgba(0,0,0,.2)}
-.cb-hole{position:absolute;background:#261608;border-radius:50%;box-shadow:inset 2px 2px 4px #000,0 1px 0 rgba(255,255,255,.2)}
-.h1{width:16px;height:14px;top:24px;left:22px;border-radius:40% 60% 50% 40%}
-.h2{width:11px;height:12px;top:46px;left:45px;border-radius:60% 40% 40% 60%}
-.h3{width:18px;height:13px;top:30px;right:20px;border-radius:50% 40% 60% 50%}
-.cb-label{position:absolute;bottom:6px;right:8px;font-size:9px;font-weight:900;color:#4a2c11;border:1px solid #4a2c11;padding:1px 4px;transform:rotate(-4deg)}
-.cb-flap-l,.cb-flap-r{position:absolute;top:14px;width:50%;height:12px;background:#b07d4f;border:2px solid #6e4723;transition:transform .7s cubic-bezier(.2,1.4,.4,1);transform-origin:bottom}
-.cb-flap-l{left:0;border-radius:3px 0 0 0}
-.cb-flap-r{right:0;border-radius:0 3px 0 0}
-.cb-glow{position:absolute;top:15px;left:15%;width:70%;height:15px;background:#fef08a;filter:blur(10px);opacity:0;transition:opacity .5s}
-.so2-wrap{width:146px;height:90px;margin:14px auto;position:relative;perspective:700px}
-.so2-box{width:100%;height:100%;border-radius:6px;border:3px solid #374151;position:relative;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.6);background:#111827}
-.so2-inner-glow{position:absolute;inset:0;opacity:0;transition:opacity .6s;z-index:1}
-.so2-door-l,.so2-door-r{position:absolute;top:0;bottom:0;width:50%;z-index:2;transition:transform .8s cubic-bezier(.25,1.3,.4,1);background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0px,rgba(0,0,0,.22) 5px,transparent 5px,transparent 12px);border:1px solid rgba(255,255,255,.15)}
-.so2-door-l{left:0;transform-origin:left center;border-right:2px solid #090a0f}
-.so2-door-r{right:0;transform-origin:right center;border-left:2px solid #090a0f}
-.so2-bar{position:absolute;top:8px;bottom:8px;width:4px;background:#9ca3af;border-radius:2px;box-shadow:1px 0 3px #000}
-.so2-door-l .so2-bar{right:8px}
-.so2-door-r .so2-bar{left:8px}
-.so2-badge{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:3;background:rgba(15,16,22,.85);border:1px solid rgba(255,255,255,.3);padding:3px 7px;border-radius:4px;font-size:10px;font-weight:900;letter-spacing:1px;transition:opacity .3s}
-.is-opening{animation:shakeBox .45s ease-in-out}
-.is-opening .cb-flap-l{transform:rotate(-115deg)}
-.is-opening .cb-flap-r{transform:rotate(115deg)}
-.is-opening .cb-glow{opacity:1}
-.is-opening .so2-door-l{transform:rotateY(-42deg)}
-.is-opening .so2-door-r{transform:rotateY(42deg)}
-.is-opening .so2-inner-glow{opacity:1}
-.is-opening .so2-badge{opacity:0}
-@keyframes shakeBox{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px) rotate(-1deg)}40%{transform:translateX(5px) rotate(1deg)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
-.big-art{transform:scale(1.55);margin:35px auto 45px}
-.inspect-view{display:none;background:radial-gradient(circle at center,#23263a 0%,#0f1016 75%);border:2px solid #2a2d3d;border-radius:20px;padding:25px 20px;margin-top:10px}
-.inspect-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.back-btn{width:auto;background:#252838;padding:8px 14px;font-size:14px}
-.modes-row{display:flex;justify-content:center;gap:10px;margin:15px auto;max-width:340px}
-.mode-btn{background:#1a1c29;border:1px solid #374151;padding:8px;font-size:13px}
-.mode-btn.active{background:var(--accent);border-color:var(--accent)}
-.roulette-window{width:100%;height:170px;background:#090a0f;border:3px solid #374151;border-radius:14px;margin:20px 0;overflow:hidden;position:relative;box-shadow:inset 0 0 25px rgba(0,0,0,.9)}
-.roulette-pointer{position:absolute;left:50%;top:0;bottom:0;width:4px;background:#f59e0b;z-index:10;transform:translateX(-50%);box-shadow:0 0 12px #f59e0b}
-.roulette-track{display:flex;height:100%}
-.roulette-item{min-width:140px;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;border-right:1px solid #1f2937;background:#131520;padding:8px}
-.placeholder-box{background:var(--card);border:2px solid var(--accent);border-radius:16px;padding:30px;max-width:350px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:15px}
+.card{background:var(--card);border:2px solid #2a2d3d;border-radius:14px;padding:16px;cursor:pointer;transition:.2s}
+.card:hover{transform:translateY(-4px)}
+.box-art{width:110px;height:75px;margin:10px auto;background:#b45309;border:3px solid #78350f;border-radius:6px;position:relative}
+.hole{position:absolute;background:#1c1917;border-radius:50%}
+.h1{width:14px;height:14px;top:15px;left:18px}.h2{width:10px;height:10px;top:42px;left:35px}.h3{width:16px;height:12px;top:25px;right:18px}
+.flap{position:absolute;top:-10px;left:-3px;right:-3px;height:12px;background:#d97706;border:2px solid #78350f;transition:.6s;transform-origin:bottom}
+.cont-art{width:130px;height:75px;margin:10px auto;border:3px solid #fff;border-radius:6px;position:relative;overflow:hidden;display:flex}
+.door{width:50%;height:100%;border:1px solid rgba(0,0,0,.4);transition:.7s;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0,rgba(0,0,0,.2) 4px,transparent 4px,transparent 10px)}
+.door-l{transform-origin:left}.door-r{transform-origin:right}
+.code-tag{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#0f1016;padding:2px 6px;font-size:10px;font-weight:bold;border-radius:4px}
+.open .flap{transform:rotateX(130deg)}
+.open .door-l{transform:perspective(400px) rotateY(-45deg)}
+.open .door-r{transform:perspective(400px) rotateY(45deg)}
+.open .code-tag{opacity:0}
+.big{transform:scale(1.5);margin:30px auto 40px}
+.inspect{display:none;background:#161824;border:2px solid #2a2d3d;border-radius:16px;padding:20px}
+.modes{display:flex;gap:10px;max-width:300px;margin:15px auto}
+.mode-b{background:#1a1c29;border:1px solid #374151;padding:8px;font-size:13px}
+.mode-b.active{background:var(--acc)}
+.r-win{width:100%;height:150px;background:#090a0f;border:2px solid #374151;border-radius:12px;margin:15px 0;overflow:hidden;position:relative;display:none}
+.r-ptr{position:absolute;left:50%;top:0;bottom:0;width:4px;background:#f59e0b;z-index:5}
+.r-trk{display:flex;height:100%}
+.r-itm{min-width:130px;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;border-right:1px solid #1f2937}
 </style>
 </head>
 <body>
-<header>
-<div class="logo"><span class="logo-icon">⚡</span> MEME GRADER</div>
-<div class="balance-box">
-<span>💰 <span id="balance">0</span></span>
-<button onclick="addMoney()" style="width:auto;padding:6px 10px;font-size:13px;background:var(--green)">+1000</button>
-</div>
-</header>
-<nav>
-<button class="nav-btn active" onclick="switchTab('cases',this)">💼 Кейсы</button>
-<button class="nav-btn" onclick="switchTab('upgrader',this)">⚡ Апгрейд</button>
-<button class="nav-btn" onclick="switchTab('inventory',this)">🎒 Инвентарь (0)</button>
-</nav>
+<header><div class="logo">⚡ MEME GRADER</div><div>💰 <b id="bal">0</b> <button onclick="bal+=1000;upd()" style="width:auto;padding:5px 10px;background:var(--grn);margin-left:8px">+1000</button></div></header>
+<nav><button class="nav-btn active" onclick="tab('cases',this)">💼 Кейсы</button><button class="nav-btn" onclick="tab('up',this)">⚡ Апгрейд</button><button class="nav-btn" onclick="tab('inv',this)">🎒 Инвентарь (0)</button></nav>
 <div id="cases" class="tab active">
-<div id="cases-list-view">
-<h2 style="margin-top:0">Выбери контейнер</h2>
-<div class="cases-grid" id="cases-grid"></div>
-</div>
-<div id="case-inspect-view" class="inspect-view">
-<div class="inspect-top">
-<button class="back-btn" onclick="closeInspect()">← Назад</button>
-<span id="inspect-tag" style="font-size:13px;color:#9ca3af;font-weight:bold">КОНТЕЙНЕР</span>
-</div>
-<h2 id="inspect-title" style="margin:5px 0;font-size:26px"></h2>
-<div id="inspect-stage">
-<div id="inspect-art" class="big-art"></div>
-<div class="modes-row">
-<button class="mode-btn active" id="mode-normal" onclick="setMode('normal')">🎬 Обычный (x1)</button>
-<button class="mode-btn" id="mode-fast" onclick="setMode('fast')">⚡ Быстрый (x1)</button>
+<div id="list-view"><div class="grid" id="grid"></div></div>
+<div id="insp-view" class="inspect">
+<div style="display:flex;justify-content:space-between"><button onclick="back()" style="width:auto;padding:6px 12px;background:#252838">← Назад</button><span id="i-type" style="color:#9ca3af;font-size:12px"></span></div>
+<h2 id="i-name"></h2>
+<div id="i-stage"><div id="i-art" class="big"></div><div class="modes"><button class="mode-b active" id="m-norm" onclick="mode('norm')">🎬 Обычный</button><button class="mode-b" id="m-fast" onclick="mode('fast')">⚡ Быстрый</button></div></div>
+<div class="r-win" id="r-win"><div class="r-ptr"></div><div class="r-trk" id="r-trk"></div></div>
+<h3 id="res"></h3>
+<div style="max-width:300px;margin:0 auto"><button id="open-btn" onclick="spin()">ОТКРЫТЬ</button></div>
 </div>
 </div>
-<div class="roulette-window" id="roulette-box" style="display:none">
-<div class="roulette-pointer"></div>
-<div class="roulette-track" id="roulette-track"></div>
-</div>
-<h3 id="drop-result" style="min-height:28px;margin:10px 0"></h3>
-<div style="max-width:320px;margin:15px auto 0">
-<button id="inspect-open-btn" onclick="spinCurrentCase()" style="font-size:17px;padding:14px">ОТКРЫТЬ</button>
-</div>
-</div>
-</div>
-<div id="upgrader" class="tab"><div class="placeholder-box"><h2>⚡ Апгрейдер</h2><p style="color:#9ca3af">Раздел готовится. Сначала настроим содержимое кейсов!</p></div></div>
-<div id="inventory" class="tab"><div class="placeholder-box"><h2>🎒 Инвентарь</h2><p style="color:#9ca3af">Здесь появятся твои выбитые мемы.</p></div></div>  
+<div id="up" class="tab"><h2>⚡ Апгрейдер в разработке</h2></div>
+<div id="inv" class="tab"><h2>🎒 Инвентарь пуст</h2></div>
 <script>
-var balance=0,isSpinning=false,COOLDOWN=3600000,activeCaseId=null,spinMode='normal';
-var casesData=[
-{id:'free',name:'Коробка с мемами',type:'box',price:0,color:'#10b981',bg:'#b45309',code:'FREE'},
-{id:'c1',name:'Контейнер «Базовый»',type:'cont',price:500,color:'#3b82f6',bg:'#1e3a8a',code:'MG-01'},
-{id:'c2',name:'Контейнер «Редкий»',type:'cont',price:1200,color:'#8b5cf6',bg:'#4c1d95',code:'MG-02'},
-{id:'c3',name:'Контейнер «Элитный»',type:'cont',price:2500,color:'#ec4899',bg:'#831843',code:'MG-03'},
-{id:'c4',name:'Контейнер «Мажор»',type:'cont',price:3800,color:'#f59e0b',bg:'#78350f',code:'MG-04'},
-{id:'c5',name:'Контейнер «Секретный»',type:'cont',price:5000,color:'#ef4444',bg:'#7f1d1d',code:'MG-05'}
+var bal=0,lock=false,cur=null,md='norm',CD=3600000;
+var list=[
+{id:'free',n:'Коробка с мемами',t:'box',p:0,c:'#10b981',bg:'#b45309',cd:'FREE'},
+{id:'c1',n:'Базовый',t:'cont',p:500,c:'#3b82f6',bg:'#1e3a8a',cd:'MG-01'},
+{id:'c2',n:'Редкий',t:'cont',p:1200,c:'#8b5cf6',bg:'#4c1d95',cd:'MG-02'},
+{id:'c3',n:'Элитный',t:'cont',p:2500,c:'#ec4899',bg:'#831843',cd:'MG-03'},
+{id:'c4',n:'Мажор',t:'cont',p:3800,c:'#f59e0b',bg:'#78350f',cd:'MG-04'},
+{id:'c5',n:'Секретный',t:'cont',p:5000,c:'#ef4444',bg:'#7f1d1d',cd:'MG-05'}
 ];
-function mk(cls,css,txt){var e=document.createElement('div');if(cls)e.className=cls;if(css)e.style.cssText=css;if(txt)e.innerText=txt;return e}
-function buildArt(c,isInspect){
-if(c.type==='box'){
-var w=mk('cardboard-wrap');if(isInspect)w.id='inspect-art-box';
-w.appendChild(mk('cb-glow'));w.appendChild(mk('cb-flap-l'));w.appendChild(mk('cb-flap-r'));
-var b=mk('cb-body');b.appendChild(mk('cb-tape'));b.appendChild(mk('cb-hole h1'));b.appendChild(mk('cb-hole h2'));b.appendChild(mk('cb-hole h3'));b.appendChild(mk('cb-label','','MEMES'));
-w.appendChild(b);return w;
-}else{
-var w=mk('so2-wrap');if(isInspect)w.id='inspect-art-box';
-var box=mk('so2-box','border-color:'+c.color);
-box.appendChild(mk('so2-inner-glow','background:radial-gradient(circle,'+c.color+' 0%,transparent 75%)'));
-var dl=mk('so2-door-l','background-color:'+c.bg);dl.appendChild(mk('so2-bar'));
-var dr=mk('so2-door-r','background-color:'+c.bg);dr.appendChild(mk('so2-bar'));
-box.appendChild(dl);box.appendChild(dr);box.appendChild(mk('so2-badge','color:'+c.color,c.code));
-w.appendChild(box);return w;
+function upd(){document.getElementById('bal').innerText=bal}
+function tab(id,b){if(lock)return;document.querySelectorAll('.tab,.nav-btn').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');b.classList.add('active')}
+function art(c,big){
+var d=document.createElement('div');if(big)d.id='big-box';
+if(c.t==='box'){d.className='box-art';['flap','hole h1','hole h2','hole h3'].forEach(k=>{var s=document.createElement('div');s.className=k;d.appendChild(s)})}
+else{d.className='cont-art';d.style.borderColor=c.c;['door door-l','door door-r'].forEach(k=>{var s=document.createElement('div');s.className=k;s.style.backgroundColor=c.bg;d.appendChild(s)});var tg=document.createElement('div');tg.className='code-tag';tg.style.color=c.c;tg.innerText=c.cd;d.appendChild(tg)}
+return d;
+}
+function init(){
+var g=document.getElementById('grid');g.innerHTML='';
+list.forEach(c=>{
+var card=document.createElement('div');card.className='card';card.style.borderColor=c.c;card.onclick=()=>insp(c.id);
+card.appendChild(art(c,false));var t=document.createElement('h3');t.innerText=c.n;card.appendChild(t);
+var p=document.createElement('div');p.id='p-'+c.id;p.style.cssText='color:#10b981;font-weight:bold';p.innerText=c.p===0?'БЕСПЛАТНО':c.p+' 💰';card.appendChild(p);g.appendChild(card);
+});timer();
+}
+function insp(id){
+if(lock)return;cur=id;var c=list.find(x=>x.id===id);
+document.getElementById('list-view').style.display='none';document.getElementById('insp-view').style.display='block';
+document.getElementById('i-name').innerText=c.n;document.getElementById('i-type').innerText=c.t==='box'?'БЕСПЛАТНЫЙ ДРОП':'КОНТЕЙНЕР';
+var a=document.getElementById('i-art');a.innerHTML='';a.appendChild(art(c,true));
+document.getElementById('i-stage').style.display='block';document.getElementById('r-win').style.display='none';document.getElementById('res').innerText='';timer();
+}
+function back(){if(lock)return;cur=null;document.getElementById('insp-view').style.display='none';document.getElementById('list-view').style.display='block';timer()}
+function mode(m){if(lock)return;md=m;document.getElementById('m-norm').classList.toggle('active',m==='norm');document.getElementById('m-fast').classList.toggle('active',m==='fast')}
+function timer(){
+var last=localStorage.getItem('mg_t'),rem=0;
+if(last){var d=Date.now()-parseInt(last);if(d<CD)rem=CD-d}
+var ts='';if(rem>0){var m=Math.floor(rem/60000),s=Math.floor((rem%60000)/1000);ts=(m<10?'0'+m:m)+':'+(s<10?'0'+s:s)}
+var p=document.getElementById('p-free');if(p)p.innerText=rem>0?'⏳ '+ts:'БЕСПЛАТНО (1 раз/ч)';
+if(cur){
+var c=list.find(x=>x.id===cur),btn=document.getElementById('open-btn');
+if(lock){btn.disabled=true;btn.innerText='ОТКРЫВАЕМ...';return}
+if(c.id==='free'){btn.disabled=rem>0;btn.innerText=rem>0?'⏳ ЖДАТЬ '+ts:'ОТКРЫТЬ БЕСПЛАТНО';btn.style.background=rem>0?'#374151':'var(--grn)'}
+else{btn.disabled=false;btn.innerText='ОТКРЫТЬ ЗА '+c.p+' 💰';btn.style.background='var(--acc)'}
 }
 }
-function updateBalanceUI(){document.getElementById('balance').innerText=balance}
-function addMoney(){balance+=1000;updateBalanceUI()}
-function switchTab(id,btn){
-if(isSpinning)return;
-document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active')});
-document.querySelectorAll('.nav-btn').forEach(function(b){b.classList.remove('active')});
-document.getElementById(id).classList.add('active');btn.classList.add('active');
-}
-function renderCases(){
-var grid=document.getElementById('cases-grid');grid.innerHTML='';
-casesData.forEach(function(c){
-var card=mk('case-card','border-color:'+c.color);
-card.onclick=function(){openInspect(c.id)};
-card.appendChild(buildArt(c,false));
-card.appendChild(mk('case-title','',c.name));
-var tag=mk('case-price-tag','',c.price===0?'БЕСПЛАТНО (1 раз/ч)':c.price+' 💰');
-tag.id='tag-'+c.id;card.appendChild(tag);grid.appendChild(card);
-});
-updateTimer();
-}
-function openInspect(id){
-if(isSpinning)return;activeCaseId=id;
-var c=casesData.find(function(x){return x.id===id});if(!c)return;
-document.getElementById('cases-list-view').style.display='none';
-document.getElementById('case-inspect-view').style.display='block';
-document.getElementById('inspect-title').innerText=c.name;
-document.getElementById('inspect-tag').innerText=c.type==='box'?'БЕСПЛАТНАЯ КОРОБКА':'КОНТЕЙНЕР STANDOFF STYLE';
-var artHolder=document.getElementById('inspect-art');artHolder.innerHTML='';artHolder.appendChild(buildArt(c,true));
-document.getElementById('inspect-stage').style.display='block';
-document.getElementById('roulette-box').style.display='none';
-document.getElementById('drop-result').innerText='';
-updateTimer();
-}
-function closeInspect(){
-if(isSpinning)return;activeCaseId=null;
-document.getElementById('case-inspect-view').style.display='none';
-document.getElementById('cases-list-view').style.display='block';
-updateTimer();
-}
-function setMode(m){
-if(isSpinning)return;spinMode=m;
-document.getElementById('mode-normal').classList.toggle('active',m==='normal');
-document.getElementById('mode-fast').classList.toggle('active',m==='fast');
-}
-function updateTimer(){
-var last=localStorage.getItem('mg_freeLast'),rem=0;
-if(last){var diff=Date.now()-parseInt(last,10);if(diff<COOLDOWN)rem=COOLDOWN-diff}
-var timeStr='';
-if(rem>0){var m=Math.floor(rem/60000),s=Math.floor((rem%60000)/1000);timeStr=(m<10?'0'+m:m)+':'+(s<10?'0'+s:s)}
-var tag=document.getElementById('tag-free');
-if(tag)tag.innerText=rem>0?'⏳ '+timeStr:'БЕСПЛАТНО (1 раз/ч)';
-if(activeCaseId){
-var c=casesData.find(function(x){return x.id===activeCaseId});
-var btn=document.getElementById('inspect-open-btn');
-if(isSpinning){btn.disabled=true;btn.innerText='ОТКРЫВАЕМ...';return}
-if(c.id==='free'){
-if(rem>0){btn.disabled=true;btn.style.background='#374151';btn.innerText='⏳ ЖДАТЬ '+timeStr}
-else{btn.disabled=false;btn.style.background='var(--green)';btn.innerText='ОТКРЫТЬ БЕСПЛАТНО'}
-}else{btn.disabled=false;btn.style.background='var(--accent)';btn.innerText='ОТКРЫТЬ ЗА '+c.price+' 💰'}
-}
-}
-setInterval(updateTimer,1000);
-function spinCurrentCase(){
-if(isSpinning||!activeCaseId)return;
-var c=casesData.find(function(x){return x.id===activeCaseId});if(!c)return;
-if(c.id==='free'){
-var last=localStorage.getItem('mg_freeLast');
-if(last&&(Date.now()-parseInt(last,10)<COOLDOWN))return;
-localStorage.setItem('mg_freeLast',Date.now().toString());
-}else{
-if(balance<c.price){alert('Недостаточно монет! Нужно '+c.price+' 💰');return}
-balance-=c.price;updateBalanceUI();
-}
-isSpinning=true;updateTimer();
-document.getElementById('roulette-box').style.display='none';
-document.getElementById('inspect-stage').style.display='block';
-document.getElementById('drop-result').innerText='Вскрываем замок...';
-var artEl=document.getElementById('inspect-art-box');
-if(artEl){artEl.classList.remove('is-opening');void artEl.offsetWidth;artEl.classList.add('is-opening')}
-var openDelay=spinMode==='fast'?450:850;
-setTimeout(function(){
-document.getElementById('inspect-stage').style.display='none';
-var box=document.getElementById('roulette-box'),track=document.getElementById('roulette-track');
-box.style.display='block';track.innerHTML='';
-document.getElementById('drop-result').innerText='Крутим...';
-track.style.transition='none';track.style.transform='translateX(0px)';
+setInterval(timer,1000);
+function spin(){
+if(lock||!cur)return;var c=list.find(x=>x.id===cur);
+if(c.id==='free'){var last=localStorage.getItem('mg_t');if(last&&Date.now()-parseInt(last)<CD)return;localStorage.setItem('mg_t',Date.now())}
+else{if(bal<c.p){alert('Мало монет!');return}bal-=c.p;upd()}
+lock=true;timer();document.getElementById('res').innerText='Открываем...';
+var b=document.getElementById('big-box');if(b)b.classList.add('open');
+setTimeout(()=>{
+document.getElementById('i-stage').style.display='none';
+var w=document.getElementById('r-win'),trk=document.getElementById('r-trk');
+w.style.display='block';trk.innerHTML='';trk.style.transition='none';trk.style.transform='translateX(0)';
 var cols=['#9ca3af','#3b82f6','#8b5cf6','#ec4899','#f59e0b'];
-for(var i=0;i<40;i++){
-var col=cols[Math.floor(Math.random()*cols.length)];
-var item=mk('roulette-item','border-bottom:4px solid '+col);
-item.appendChild(mk('','font-size:38px','❓'));
-item.appendChild(mk('','font-size:12px;color:#9ca3af;margin-top:6px','Слот #'+(i+1)));
-track.appendChild(item);
+for(var i=0;i<35;i++){var it=document.createElement('div');it.className='r-itm';it.style.borderBottom='4px solid '+cols[i%5];var ic=document.createElement('b');ic.style.fontSize='32px';ic.innerText='❓';var sm=document.createElement('small');sm.innerText='#'+(i+1);it.appendChild(ic);it.appendChild(sm);trk.appendChild(it)}
+var dur=md==='fast'?1.2:4;
+setTimeout(()=>{var off=(28*130)-(w.offsetWidth/2)+65;trk.style.transition='transform '+dur+'s cubic-bezier(.15,.85,.25,1)';trk.style.transform='translateX(-'+off+'px)'},50);
+setTimeout(()=>{document.getElementById('res').innerText='✨ Открыто! (Скоро добавим мемы)';lock=false;timer()},dur*1000+100);
+},md==='fast'?400:800);
 }
-var dur=spinMode==='fast'?1.4:4.2;
-setTimeout(function(){
-var off=(32*140)-(box.offsetWidth/2)+70+(Math.floor(Math.random()*70)-35);
-track.style.transition='transform '+dur+'s cubic-bezier(.12,.85,.22,1)';
-track.style.transform='translateX(-'+off+'px)';
-},50);
-setTimeout(function(){
-document.getElementById('drop-result').innerText='✨ Контейнер открыт! (Предметы добавим позже)';
-isSpinning=false;updateTimer();
-},dur*1000+150);
-},openDelay);
-}
-renderCases();updateBalanceUI();
+init();upd();
 </script>
 </body>
 </html>
+
