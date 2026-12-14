@@ -1,4 +1,6 @@
-var bal=0,inv=[],lock=false,cur=null,md='norm',CD=3600000;
+var bal=parseInt(localStorage.getItem('mg_bal'))||0;
+var inv=JSON.parse(localStorage.getItem('mg_inv')||'[]');
+var lock=false,cur=null,md='norm',CD=3600000;
 var woodItems=[
 {n:'Саженец Кринжа',rar:'Ширпотреб',img:'images.jpeg',p:2200,c:'#b0c3d9',w:22},
 {n:'Дуб-Дубыч',rar:'Промышленное',img:'images (1).jpeg',p:3800,c:'#5e98d9',w:26},
@@ -16,8 +18,9 @@ var list=[
 {id:'c5',n:'Секретный',t:'cont',p:5000,c:'#ef4444',bg:'#7f1d1d',cd:'MG-05',items:[]},
 {id:'wood',n:'Деревянный ящик',t:'wood',p:7000,c:'#d97706',items:woodItems}
 ];
+function save(){localStorage.setItem('mg_bal',bal);localStorage.setItem('mg_inv',JSON.stringify(inv))}
 function upd(){
-document.getElementById('bal').innerText=bal;document.getElementById('inv-c').innerText=inv.length;
+save();document.getElementById('bal').innerText=bal;document.getElementById('inv-c').innerText=inv.length;
 var ig=document.getElementById('inv-grid');ig.innerHTML='';
 inv.forEach(function(it,idx){
 var d=document.createElement('div');d.className='drop-card';d.style.borderColor=it.c;
@@ -75,10 +78,29 @@ function spin(){
 if(lock||!cur)return;var c=list.find(function(x){return x.id===cur});
 if(c.id==='free'){var last=localStorage.getItem('mg_t');if(last&&Date.now()-parseInt(last)<CD)return;localStorage.setItem('mg_t',Date.now())}
 else{if(bal<c.p){alert('Мало монет!');return}bal-=c.p;upd()}
-lock=true;timer();document.getElementById('res').innerText='Открываем...';
-var b=document.getElementById('bb');if(b)b.classList.add('open');
+lock=true;timer();
+document.getElementById('r-win').style.display='none';
+document.getElementById('i-stage').style.display='block';
+document.getElementById('res').innerText='Вскрываем замок...';
+var b=document.getElementById('big-box');
+if(b){
+  b.style.transition='transform 0.25s ease, box-shadow 0.4s ease';
+  b.style.transform='scale(1.15) rotate(-8deg)';
+  b.style.boxShadow='0 0 35px '+c.c;
+  setTimeout(function(){b.style.transform='scale(1.2) rotate(8deg)'},200);
+  setTimeout(function(){
+    b.style.transform='scale(1.1) rotate(0deg)';
+    var lid=b.querySelector('.flap,.wood-lid');
+    if(lid){lid.style.transition='transform 0.5s ease';lid.style.transform='translateY(-28px) rotate(-25deg)'}
+    var dl=b.querySelector('.door-l'),dr=b.querySelector('.door-r'),tg=b.querySelector('.code-tag');
+    if(dl){dl.style.transition='transform 0.5s ease';dl.style.transform='translateX(-35px)'}
+    if(dr){dr.style.transition='transform 0.5s ease';dr.style.transform='translateX(35px)'}
+    if(tg){tg.style.opacity='0'}
+  },400);
+}
 setTimeout(function(){
 document.getElementById('i-stage').style.display='none';
+if(b){b.style.transform='';b.style.boxShadow='';var lid=b.querySelector('.flap,.wood-lid');if(lid)lid.style.transform='';var dl=b.querySelector('.door-l'),dr=b.querySelector('.door-r'),tg=b.querySelector('.code-tag');if(dl)dl.style.transform='';if(dr)dr.style.transform='';if(tg)tg.style.opacity='1'}
 var w=document.getElementById('r-win'),trk=document.getElementById('r-trk');
 w.style.display='block';trk.innerHTML='';trk.style.transition='none';trk.style.transform='translateX(0)';
 var winItem=null;
@@ -97,6 +119,7 @@ if(winItem){inv.push(winItem);upd();var rb=document.getElementById('res');rb.inn
 else{document.getElementById('res').innerText='✨ Открыто! (Скоро добавим мемы)'}
 lock=false;timer();
 },dur*1000+100);
-},md==='fast'?400:800);
+},md==='fast'?650:1100);
 }
 init();upd();
+  
