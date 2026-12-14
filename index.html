@@ -1,65 +1,97 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Meme Grader</title>
-<link rel="stylesheet" href="style.css?v=7">
-<style>
-.big{transform:scale(1.5);margin:30px auto 40px;transition:.3s}
-@keyframes shakeBox{0%,100%{transform:scale(1.5) rotate(0)}20%{transform:scale(1.6) rotate(-6deg)}40%{transform:scale(1.6) rotate(6deg)}60%{transform:scale(1.55) rotate(-4deg)}80%{transform:scale(1.55) rotate(4deg)}}
-.open{animation:shakeBox .45s ease !important}
-.open .flap,.open .wood-lid{transform:translateY(-22px) rotate(-25deg) !important;transition:.4s !important}
-.open .door-l{transform:translateX(-32px) !important;transition:.5s !important}
-.open .door-r{transform:translateX(32px) !important;transition:.5s !important}
-.open .code-tag{opacity:0 !important}
-.up-arena{display:flex;justify-content:space-around;align-items:center;flex-wrap:wrap;gap:15px;background:#161824;padding:20px;border-radius:16px;border:2px solid #2a2d3d}
-.up-slot{width:135px;height:165px;border:2px dashed #4b5563;border-radius:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:8px;background:#1a1c29}
-.up-wheel-wrap{position:relative;width:140px;height:140px;margin:0 auto}
-.up-wheel{width:100%;height:100%;border-radius:50%;background:conic-gradient(#10b981 0deg,#374151 0deg);display:flex;justify-content:center;align-items:center;box-shadow:0 0 20px rgba(0,0,0,.6)}
-.up-inner{width:104px;height:104px;border-radius:50%;background:#161824;display:flex;flex-direction:column;justify-content:center;align-items:center;font-weight:900;font-size:22px}
-.up-pin-box{position:absolute;inset:-8px;pointer-events:none}
-.up-pin{width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:14px solid #f59e0b;margin:0 auto}
-.up-cols{display:flex;gap:14px;margin-top:15px;flex-wrap:wrap}
-.up-col{flex:1;min-width:260px;background:#1a1c29;padding:12px;border-radius:12px;max-height:260px;overflow-y:auto;border:1px solid #2a2d3d}
-.up-row{display:flex;justify-content:space-between;align-items:center;background:#252838;padding:10px;margin-bottom:6px;border-radius:8px;cursor:pointer;font-size:13px;border-left:4px solid gray;user-select:none}
-.up-row:active{background:#4b5563}
-.no-img{width:86px;height:86px;border-radius:8px;margin-bottom:6px;background:#252838;display:flex;justify-content:center;align-items:center;font-size:32px}
-</style>
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
-<header><div class="logo">⚡ MEME GRADER</div><div>💰 <b id="bal">0</b> <button onclick="bal+=7000;upd()" style="width:auto;padding:5px 10px;background:var(--grn);margin-left:8px">+7000</button></div></header>
-<nav><button class="nav-btn active" onclick="tab('cases',this)">💼 Кейсы</button><button class="nav-btn" onclick="tab('up',this);if(typeof renderUpgrader==='function')renderUpgrader()">⚡ Апгрейд</button><button class="nav-btn" onclick="tab('inv',this)">🎒 Инвентарь (<span id="inv-c">0</span>)</button></nav>
+<header>
+  <div class="logo">⚡ MEME GRADER</div>
+  <div>💰 <b id="bal">0</b> <button onclick="bal+=7000;upd()" style="width:auto;padding:5px 10px;background:var(--grn);margin-left:8px">+7000</button></div>
+</header>
+
+<nav>
+  <button class="nav-btn active" onclick="tab('cases',this)">💼 Кейсы</button>
+  <button class="nav-btn" onclick="tab('up',this)">⚡ Апгрейд</button>
+  <button class="nav-btn" onclick="tab('inv',this)">🎒 Инвентарь (<span id="inv-c">0</span>)</button>
+</nav>
+
 <div id="cases" class="tab active">
-<div id="list-view"><div class="grid" id="grid"></div></div>
-<div id="insp-view" class="inspect">
-<div style="display:flex;justify-content:space-between"><button onclick="back()" style="width:auto;padding:6px 12px;background:#252838">← Назад</button><span id="i-type" style="color:#9ca3af;font-size:12px"></span></div>
-<h2 id="i-name"></h2>
-<div id="i-stage"><div id="i-art" class="big"></div><div class="modes"><button class="mode-b active" id="m-norm" onclick="mode('norm')">🎬 Обычный</button><button class="mode-b" id="m-fast" onclick="mode('fast')">⚡ Быстрый</button></div></div>
-<div class="r-win" id="r-win"><div class="r-ptr"></div><div class="r-trk" id="r-trk"></div></div>
-<div id="res" style="margin:10px 0;font-weight:bold"></div>
-<div style="max-width:300px;margin:0 auto"><button id="open-btn" onclick="spin()">ОТКРЫТЬ</button></div>
-<h4 style="margin:22px 0 8px;color:#9ca3af">Содержимое кейса (шансы CS-стиля):</h4>
-<div class="drop-grid" id="drop-list"></div>
+  <div id="list-view"><div class="grid" id="grid"></div></div>
+  <div id="insp-view" class="inspect">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <button onclick="back()" style="width:auto;padding:6px 12px;background:#252838">← Назад</button>
+      <span id="i-type" style="color:#9ca3af;font-size:12px"></span>
+    </div>
+    <h2 id="i-name"></h2>
+
+    <div id="i-stage">
+      <div id="i-art" class="big"></div>
+      <div class="modes">
+        <button class="mode-b active" id="m-norm" onclick="mode('norm')">🎬 Обычный</button>
+        <button class="mode-b" id="m-fast" onclick="mode('fast')">⚡ Быстрый</button>
+      </div>
+      <div class="modes" id="qty-bar">
+        <button class="mode-b active" id="q-1" onclick="setQty(1)">1x</button>
+        <button class="mode-b" id="q-5" onclick="setQty(5)">5x</button>
+        <button class="mode-b" id="q-10" onclick="setQty(10)">10x</button>
+      </div>
+    </div>
+
+    <div id="r-zone"></div>
+    <div id="res" style="margin:12px 0"></div>
+
+    <div style="max-width:320px;margin:0 auto">
+      <button id="open-btn" onclick="spin()">ОТКРЫТЬ</button>
+    </div>
+
+    <h4 style="margin:22px 0 8px;color:#9ca3af">Содержимое кейса (шансы CS-стиля):</h4>
+    <div class="drop-grid" id="drop-list"></div>
+  </div>
 </div>
-</div>
+
 <div id="up" class="tab">
-<div class="up-arena">
-<div class="up-slot" id="up-my"><span style="color:#9ca3af;font-size:13px">Выбери свой мем</span></div>
-<div>
-<div class="up-wheel-wrap"><div class="up-wheel" id="up-wheel"><div class="up-inner"><span id="up-pct">0%</span><small style="font-size:10px;color:#9ca3af">ШАНС</small></div></div><div class="up-pin-box" id="up-pin"><div class="up-pin"></div></div></div>
-<button id="up-go" onclick="if(typeof doUpgrade==='function')doUpgrade()" style="margin-top:14px;padding:10px 20px">АПГРЕЙД!</button>
-<div id="up-msg" style="margin-top:8px;font-weight:bold;font-size:13px;min-height:18px"></div>
+  <div class="up-arena">
+    <div class="up-slot" id="up-my"><span style="color:#9ca3af;font-size:13px">Выбери свой мем</span></div>
+    <div>
+      <div class="up-wheel-wrap">
+        <div class="up-wheel" id="up-wheel">
+          <div class="up-inner"><span id="up-pct">0%</span><small style="font-size:10px;color:#9ca3af">ШАНС</small></div>
+        </div>
+        <div class="up-pin-box" id="up-pin"><div class="up-pin"></div></div>
+      </div>
+      <div class="up-presets">
+        <button class="preset-b" onclick="selectPresetPct(10)">10%</button>
+        <button class="preset-b" onclick="selectPresetPct(25)">25%</button>
+        <button class="preset-b" onclick="selectPresetPct(50)">50%</button>
+        <button class="preset-b" onclick="selectPresetPct(75)">75%</button>
+      </div>
+      <button id="up-go" onclick="doUpgrade()" style="margin-top:10px;padding:10px 20px">АПГРЕЙД!</button>
+      <div id="up-msg" style="margin-top:8px;font-weight:bold;font-size:13px;min-height:18px"></div>
+    </div>
+    <div class="up-slot" id="up-tg"><span style="color:#9ca3af;font-size:13px">Выбери цель</span></div>
+  </div>
+  <div class="up-cols">
+    <div class="up-col"><h4 style="margin:0 0 10px;color:#9ca3af">Твой инвентарь:</h4><div id="up-inv-list"></div></div>
+    <div class="up-col"><h4 style="margin:0 0 10px;color:#9ca3af">Желаемый мем:</h4><div id="up-tg-list"></div></div>
+  </div>
 </div>
-<div class="up-slot" id="up-tg"><span style="color:#9ca3af;font-size:13px">Выбери цель</span></div>
+
+<div id="inv" class="tab">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+    <h2 style="margin:0">🎒 Твои мемы</h2>
+    <div style="display:flex;gap:8px">
+      <button onclick="sortInv()" style="width:auto;padding:8px 12px;font-size:12px;background:#252838">⇅ По цене</button>
+      <button onclick="sellAllInv()" style="width:auto;padding:8px 12px;font-size:12px;background:#ef4444">💰 Продать всё</button>
+    </div>
+  </div>
+  <div class="drop-grid" id="inv-grid"></div>
 </div>
-<div class="up-cols">
-<div class="up-col"><h4 style="margin:0 0 10px;color:#9ca3af">Твой инвентарь:</h4><div id="up-inv-list"></div></div>
-<div class="up-col"><h4 style="margin:0 0 10px;color:#9ca3af">Желаемый мем:</h4><div id="up-tg-list"></div></div>
-</div>
-</div>
-<div id="inv" class="tab"><h2>🎒 Твои мемы</h2><div class="drop-grid" id="inv-grid"></div></div>
-<script src="script.js?v=10"></script>
-<script src="upgrade.js?v=10"></script>
+
+<script src="script.js?v=12"></script>
+<script src="upgrade.js?v=12"></script>
 </body>
 </html>
 
