@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Meme Grader</title>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=6">
 <style>
 .big{transform:scale(1.5);margin:30px auto 40px;transition:.3s}
 @keyframes shakeBox{0%,100%{transform:scale(1.5) rotate(0)}20%{transform:scale(1.6) rotate(-6deg)}40%{transform:scale(1.6) rotate(6deg)}60%{transform:scale(1.55) rotate(-4deg)}80%{transform:scale(1.55) rotate(4deg)}}
@@ -12,6 +12,18 @@
 .open .door-l{transform:translateX(-32px) !important;transition:.5s !important}
 .open .door-r{transform:translateX(32px) !important;transition:.5s !important}
 .open .code-tag{opacity:0 !important}
+.up-arena{display:flex;justify-content:space-around;align-items:center;flex-wrap:wrap;gap:15px;background:#161824;padding:20px;border-radius:16px;border:2px solid #2a2d3d}
+.up-slot{width:135px;height:165px;border:2px dashed #4b5563;border-radius:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:8px;background:#1a1c29}
+.up-wheel-wrap{position:relative;width:140px;height:140px;margin:0 auto}
+.up-wheel{width:100%;height:100%;border-radius:50%;background:conic-gradient(#10b981 0deg,#374151 0deg);display:flex;justify-content:center;align-items:center;box-shadow:0 0 20px rgba(0,0,0,.6)}
+.up-inner{width:104px;height:104px;border-radius:50%;background:#161824;display:flex;flex-direction:column;justify-content:center;align-items:center;font-weight:900;font-size:22px}
+.up-pin-box{position:absolute;inset:-8px;pointer-events:none}
+.up-pin{width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:14px solid #f59e0b;margin:0 auto}
+.up-cols{display:flex;gap:14px;margin-top:15px;flex-wrap:wrap}
+.up-col{flex:1;min-width:260px;background:#1a1c29;padding:12px;border-radius:12px;max-height:260px;overflow-y:auto;border:1px solid #2a2d3d}
+.up-row{display:flex;justify-content:space-between;align-items:center;background:#252838;padding:8px 10px;margin-bottom:6px;border-radius:8px;cursor:pointer;font-size:13px;border-left:4px solid gray}
+.up-row:hover{background:#32364a}
+.no-img{width:86px;height:86px;border-radius:8px;margin-bottom:6px;background:#252838;display:flex;justify-content:center;align-items:center;font-size:32px}
 </style>
 </head>
 <body>
@@ -30,9 +42,23 @@
 <div class="drop-grid" id="drop-list"></div>
 </div>
 </div>
-<div id="up" class="tab"><h2>⚡ Апгрейдер в разработке</h2></div>
+<div id="up" class="tab">
+<div class="up-arena">
+<div class="up-slot" id="up-my"><span style="color:#9ca3af;font-size:13px">Выбери свой мем</span></div>
+<div>
+<div class="up-wheel-wrap"><div class="up-wheel" id="up-wheel"><div class="up-inner"><span id="up-pct">0%</span><small style="font-size:10px;color:#9ca3af">ШАНС</small></div></div><div class="up-pin-box" id="up-pin"><div class="up-pin"></div></div></div>
+<button id="up-go" onclick="doUpgrade()" style="margin-top:14px;padding:10px 20px" disabled>АПГРЕЙД!</button>
+<div id="up-msg" style="margin-top:8px;font-weight:bold;font-size:13px;min-height:18px"></div>
+</div>
+<div class="up-slot" id="up-tg"><span style="color:#9ca3af;font-size:13px">Выбери цель</span></div>
+</div>
+<div class="up-cols">
+<div class="up-col"><h4 style="margin:0 0 10px;color:#9ca3af">Твой инвентарь:</h4><div id="up-inv-list"></div></div>
+<div class="up-col"><h4 style="margin:0 0 10px;color:#9ca3af">Желаемый мем:</h4><div id="up-tg-list"></div></div>
+</div>
+</div>
 <div id="inv" class="tab"><h2>🎒 Твои мемы</h2><div class="drop-grid" id="inv-grid"></div></div>
-<script src="script.js?v=999"></script>
+<script src="upgrade.js?v=1"></script>
+<script src="script.js?v=8"></script>
 </body>
 </html>
-
