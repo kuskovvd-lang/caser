@@ -37,15 +37,15 @@ function selectPresetPct(targetPct) {
     return;
   }
   var idealPrice = my.p / (targetPct / 100);
-  var best = all[0];
+  var best = all.slice(0, 1).pop();
   var bestDiff = Math.abs(best.p - idealPrice);
-  for (var i = 1; i < all.length; i++) {
-    var diff = Math.abs(all[i].p - idealPrice);
+  all.forEach(function(item) {
+    var diff = Math.abs(item.p - idealPrice);
     if (diff < bestDiff) {
-      best = all[i];
+      best = item;
       bestDiff = diff;
     }
-  }
+  });
   window.upTgItem = best;
   msg.innerText = '';
   renderUpgrader();
@@ -232,3 +232,4 @@ function doUpgrade() {
 }
 
 renderUpgrader();
+
