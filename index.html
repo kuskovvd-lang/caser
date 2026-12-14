@@ -241,5 +241,201 @@
             rand -= item.weight;
         }
 
-        // Генерация ленты из 35 карточек, победитель на 30-й позиции
+        // Генераци<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meme Grader</title>
+    <style>
+        :root {
+            --bg: #0f1016;
+            --card: #1a1c29;
+            --accent: #7c3aed;
+            --accent-hover: #6d28d9;
+            --text: #ffffff;
+            --green: #10b981;
+            --red: #ef4444;
+        }
+        * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background: var(--bg); color: var(--text); margin: 0; padding: 0; text-align: center; }
+        
+        header {
+            background: var(--card); padding: 15px 25px; display: flex;
+            justify-content: space-between; align-items: center; border-bottom: 2px solid #2a2d3d;
+        }
+        .logo {
+            font-size: 22px; font-weight: 900; letter-spacing: 1px;
+            background: linear-gradient(90deg, #a78bfa, #38bdf8);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .logo-icon { -webkit-text-fill-color: initial; font-size: 24px; }
+        .balance-box { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: bold; }
+        
+        nav { display: flex; justify-content: center; gap: 8px; margin: 15px 0; }
+        button {
+            background: var(--accent); color: white; border: none; padding: 10px 18px;
+            border-radius: 8px; cursor: pointer; font-size: 15px; font-weight: bold; transition: 0.2s;
+        }
+        button:hover { background: var(--accent-hover); transform: scale(1.03); }
+        button:disabled { background: #4b5563; cursor: not-allowed; transform: none; }
+        .nav-btn { background: var(--card); border: 1px solid #374151; }
+        .nav-btn.active { background: var(--accent); border-color: var(--accent); }
+        
+        .tab { display: none; max-width: 900px; margin: 0 auto; padding: 15px; }
+        .tab.active { display: block; }
+        
+        .case-card {
+            background: var(--card); border: 2px solid var(--accent); border-radius: 16px;
+            padding: 30px; max-width: 350px; margin: 0 auto;
+            box-shadow: 0 0 25px rgba(124, 58, 237, 0.25);
+        }
+        .case-icon {
+            font-size: 64px; margin-bottom: 10px; display: inline-block;
+            transition: transform 0.3s;
+        }
+        .case-card:hover .case-icon { transform: scale(1.1) rotate(-5deg); }
+        
+        /* Рулетка */
+        .roulette-window {
+            width: 100%; height: 130px; background: #090a0f; border: 2px solid #374151;
+            border-radius: 12px; margin: 25px 0; overflow: hidden; position: relative;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+        }
+        .roulette-pointer {
+            position: absolute; left: 50%; top: 0; bottom: 0; width: 4px;
+            background: var(--red); z-index: 10; transform: translateX(-50%);
+            box-shadow: 0 0 10px var(--red);
+        }
+        .roulette-track { display: flex; height: 100%; }
+        .roulette-item {
+            min-width: 120px; height: 100%; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; border-right: 1px solid #1f2937;
+            background: #131520; padding: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo"><span class="logo-icon">⚡</span> MEME GRADER</div>
+    <div class="balance-box">
+        <span>💰 <span id="balance">0</span></span>
+        <button onclick="addMoney()" style="padding: 6px 10px; font-size: 13px; background: var(--green);">+1000</button>
+    </div>
+</header>
+
+<nav>
+    <button class="nav-btn active" onclick="switchTab('cases', this)">📦 Кейсы</button>
+    <button class="nav-btn" onclick="switchTab('upgrader', this)">⚡ Апгрейд</button>
+    <button class="nav-btn" onclick="switchTab('inventory', this)">🎒 Инвентарь (0)</button>
+</nav>
+
+<!-- ВКЛАДКА: КЕЙСЫ -->
+<div id="cases" class="tab active">
+    <div class="case-card">
+        <div class="case-icon">🎁</div>
+        <h2>Бесплатный Кейс</h2>
+        <p style="color: #9ca3af; font-size: 14px; margin-bottom: 20px;">Первый стартовый кейс за 0 💰</p>
+        <button id="open-case-btn" onclick="openCase()" style="background: var(--green);">Открыть бесплатно</button>
+    </div>
+
+    <div class="roulette-window" id="roulette-box" style="display: none;">
+        <div class="roulette-pointer"></div>
+        <div class="roulette-track" id="roulette-track"></div>
+    </div>
+    
+    <h3 id="drop-result" style="min-height: 28px;"></h3>
+</div>
+
+<!-- ВКЛАДКА: АПГРЕЙД (В РАЗРАБОТКЕ) -->
+<div id="upgrader" class="tab">
+    <div class="case-card">
+        <h2>⚡ Апгрейдер</h2>
+        <p style="color: #9ca3af;">Раздел готовится. Сначала настроим кейсы!</p>
+    </div>
+</div>
+
+<!-- ВКЛАДКА: ИНВЕНТАРЬ (В РАЗРАБОТКЕ) -->
+<div id="inventory" class="tab">
+    <div class="case-card">
+        <h2>🎒 Инвентарь</h2>
+        <p style="color: #9ca3af;">Здесь появятся твои предметы.</p>
+    </div>
+</div>
+
+<script>
+    let balance = 0;
+
+    function updateUI() {
+        document.getElementById('balance').innerText = balance;
+    }
+
+    function addMoney() {
+        balance += 1000;
+        updateUI();
+    }
+
+    function switchTab(tabId, btn) {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function openCase() {
+        const btn = document.getElementById('open-case-btn');
+        const box = document.getElementById('roulette-box');
+        const track = document.getElementById('roulette-track');
+        const resultText = document.getElementById('drop-result');
+
+        btn.disabled = true;
+        box.style.display = 'block';
+        resultText.innerText = "Крутим...";
+        
+        // Сброс позиции рулетки перед новым запуском
+        track.style.transition = 'none';
+        track.style.transform = 'translateX(0px)';
+
+        // Генерируем 40 пустых слотов со знаками вопроса для анимации прокрутки
+        const colors = ['#9ca3af', '#3b82f6', '#8b5cf6', '#ec4899', '#f59e0b'];
+        let cardsHTML = '';
+        for (let i = 0; i < 40; i++) {
+            let randomColor = colors[Math.floor(Math.random() * colors.length)];
+            cardsHTML += `
+                <div class="roulette-item" style="border-bottom: 4px solid ${randomColor}">
+                    <div style="font-size: 36px;">❓</div>
+                    <div style="font-size: 12px; color: #9ca3af; margin-top: 5px;">Слот #${i + 1}</div>
+                </div>
+            `;
+        }
+        track.innerHTML = cardsHTML;
+
+        // Запуск анимации прокрутки до 32-го слота
+        setTimeout(() => {
+            const boxWidth = box.offsetWidth;
+            const itemWidth = 120;
+            const targetIndex = 32;
+            // Добавляем небольшой случайный сдвиг внутри карточки для реалистичности
+            const randomShift = Math.floor(Math.random() * 60) - 30; 
+            const offset = (targetIndex * itemWidth) - (boxWidth / 2) + (itemWidth / 2) + randomShift;
+            
+            track.style.transition = 'transform 4.5s cubic-bezier(0.12, 0.85, 0.22, 1)';
+            track.style.transform = `translateX(-${offset}px)`;
+        }, 50);
+
+        // Завершение прокрутки
+        setTimeout(() => {
+            resultText.innerHTML = `✨ Прокрутка завершена! (Скоро здесь появится предмет)`;
+            btn.disabled = false;
+        }, 4600);
+    }
+
+    updateUI();
+</script>
+
+</body>
+</html>
+я ленты из 35 карточек, победитель на 30-й позиции
   
