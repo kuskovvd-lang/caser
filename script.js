@@ -9,28 +9,38 @@ var woodItems=[
 {n:'Древний Энт',rar:'Засекреченное',img:'7ad01080c39fef989aa8fab062401645.jpg',p:18000,c:'#d32ce6',w:6},
 {n:'Мировое Древо',rar:'Тайное',img:'5e6c941b0231c57db39d26b24716b444.jpg',p:45000,c:'#eb4b4b',w:1}
 ];
+function mkSet(pfx,prices){
+var r=['Ширпотреб','Промышленное','Армейское','Запрещённое','Засекреченное','Тайное'];
+var cl=['#b0c3d9','#5e98d9','#4b69ff','#8847ff','#d32ce6','#eb4b4b'];
+var wt=[22,26,25,20,6,1];
+return prices.map(function(pr,i){return {n:pfx+' ('+r[i]+')',rar:r[i],img:'',p:pr,c:cl[i],w:wt[i]}});
+}
 var list=[
-{id:'free',n:'Коробка с мемами',t:'box',p:0,c:'#10b981',items:[]},
-{id:'c1',n:'Базовый',t:'cont',p:500,c:'#3b82f6',bg:'#1e3a8a',cd:'MG-01',items:[]},
-{id:'c2',n:'Редкий',t:'cont',p:1200,c:'#8b5cf6',bg:'#4c1d95',cd:'MG-02',items:[]},
-{id:'c3',n:'Элитный',t:'cont',p:2500,c:'#ec4899',bg:'#831843',cd:'MG-03',items:[]},
-{id:'c4',n:'Мажор',t:'cont',p:3800,c:'#f59e0b',bg:'#78350f',cd:'MG-04',items:[]},
-{id:'c5',n:'Секретный',t:'cont',p:5000,c:'#ef4444',bg:'#7f1d1d',cd:'MG-05',items:[]},
+{id:'free',n:'Коробка с мемами',t:'box',p:0,c:'#10b981',items:mkSet('Коробка',[50,90,150,250,450,900])},
+{id:'c1',n:'Базовый',t:'cont',p:500,c:'#3b82f6',bg:'#1e3a8a',cd:'MG-01',items:mkSet('Базовый',[220,340,450,750,1500,3500])},
+{id:'c2',n:'Редкий',t:'cont',p:1200,c:'#8b5cf6',bg:'#4c1d95',cd:'MG-02',items:mkSet('Редкий',[550,800,1100,1800,3500,8500])},
+{id:'c3',n:'Элитный',t:'cont',p:2500,c:'#ec4899',bg:'#831843',cd:'MG-03',items:mkSet('Элитный',[1150,1700,2300,3600,7200,17500])},
+{id:'c4',n:'Мажор',t:'cont',p:3800,c:'#f59e0b',bg:'#78350f',cd:'MG-04',items:mkSet('Мажор',[1750,2600,3500,5400,11000,26000])},
+{id:'c5',n:'Секретный',t:'cont',p:5000,c:'#ef4444',bg:'#7f1d1d',cd:'MG-05',items:mkSet('Секретный',[2000,3400,4600,7000,14500,35000])},
 {id:'wood',n:'Деревянный ящик',t:'wood',p:7000,c:'#d97706',items:woodItems}
 ];
+function mkPic(src,cls){
+if(src){var im=document.createElement('img');im.className=cls||'m-img';im.src=src;return im}
+var dv=document.createElement('div');dv.className='no-img';dv.innerText='🖼️';return dv;
+}
 function save(){localStorage.setItem('mg_bal',bal);localStorage.setItem('mg_inv',JSON.stringify(inv))}
 function upd(){
 save();document.getElementById('bal').innerText=bal;document.getElementById('inv-c').innerText=inv.length;
 var ig=document.getElementById('inv-grid');ig.innerHTML='';
 inv.forEach(function(it,idx){
 var d=document.createElement('div');d.className='drop-card';d.style.borderColor=it.c;
-var im=document.createElement('img');im.className='m-img';im.src=it.img;
 var rt=document.createElement('div');rt.className='rar-tag';rt.style.color=it.c;rt.innerText=it.rar;
 var t=document.createElement('div');t.innerText=it.n;
 var b=document.createElement('button');b.style.cssText='padding:5px;font-size:11px;margin-top:5px;background:#374151';b.innerText='Продать '+it.p+'💰';
-b.onclick=function(){bal+=it.p;inv.splice(idx,1);upd()};
-d.appendChild(im);d.appendChild(rt);d.appendChild(t);d.appendChild(b);ig.appendChild(d);
+b.onclick=function(){if(lock)return;bal+=it.p;inv.splice(idx,1);if(typeof upMyIdx!=='undefined')upMyIdx=null;upd()};
+d.appendChild(mkPic(it.img));d.appendChild(rt);d.appendChild(t);d.appendChild(b);ig.appendChild(d);
 });
+if(typeof renderUpgrader==='function')renderUpgrader();
 }
 function tab(id,b){if(lock)return;document.querySelectorAll('.tab,.nav-btn').forEach(function(x){x.classList.remove('active')});document.getElementById(id).classList.add('active');b.classList.add('active');upd()}
 function art(c,big){
@@ -55,8 +65,13 @@ document.getElementById('i-name').innerText=c.n;document.getElementById('i-type'
 var a=document.getElementById('i-art');a.innerHTML='';a.appendChild(art(c,true));
 document.getElementById('i-stage').style.display='block';document.getElementById('r-win').style.display='none';document.getElementById('res').innerText='';
 var dl=document.getElementById('drop-list');dl.innerHTML='';
-if(c.items.length===0){dl.innerText='Мемы скоро добавятся...'}
-else{c.items.forEach(function(it){var dc=document.createElement('div');dc.className='drop-card';dc.style.borderColor=it.c;var im=document.createElement('img');im.className='m-img';im.src=it.img;var rt=document.createElement('div');rt.className='rar-tag';rt.style.color=it.c;rt.innerText=it.rar;var nm=document.createElement('div');nm.innerText=it.n;var pr=document.createElement('b');pr.style.color='#10b981';pr.innerText=it.p+' 💰 ('+it.w+'%)';dc.appendChild(im);dc.appendChild(rt);dc.appendChild(nm);dc.appendChild(pr);dl.appendChild(dc)})}
+c.items.forEach(function(it){
+var dc=document.createElement('div');dc.className='drop-card';dc.style.borderColor=it.c;
+var rt=document.createElement('div');rt.className='rar-tag';rt.style.color=it.c;rt.innerText=it.rar;
+var nm=document.createElement('div');nm.innerText=it.n;
+var pr=document.createElement('b');pr.style.color='#10b981';pr.innerText=it.p+' 💰 ('+it.w+'%)';
+dc.appendChild(mkPic(it.img));dc.appendChild(rt);dc.appendChild(nm);dc.appendChild(pr);dl.appendChild(dc);
+});
 timer();
 }
 function back(){if(lock)return;cur=null;document.getElementById('insp-view').style.display='none';document.getElementById('list-view').style.display='block';timer()}
@@ -79,19 +94,16 @@ if(lock||!cur)return;var c=list.find(function(x){return x.id===cur});
 if(c.id==='free'){var last=localStorage.getItem('mg_t');if(last&&Date.now()-parseInt(last)<CD)return;localStorage.setItem('mg_t',Date.now())}
 else{if(bal<c.p){alert('Мало монет!');return}bal-=c.p;upd()}
 lock=true;timer();
-document.getElementById('r-win').style.display='none';
-document.getElementById('i-stage').style.display='block';
+document.getElementById('r-win').style.display='none';document.getElementById('i-stage').style.display='block';
 document.getElementById('res').innerText='Вскрываем замок...';
 var b=document.getElementById('big-box');
 if(b){
   b.style.transition='transform 0.25s ease, box-shadow 0.4s ease';
-  b.style.transform='scale(1.15) rotate(-8deg)';
-  b.style.boxShadow='0 0 35px '+c.c;
+  b.style.transform='scale(1.15) rotate(-8deg)';b.style.boxShadow='0 0 35px '+c.c;
   setTimeout(function(){b.style.transform='scale(1.2) rotate(8deg)'},200);
   setTimeout(function(){
     b.style.transform='scale(1.1) rotate(0deg)';
-    var lid=b.querySelector('.flap,.wood-lid');
-    if(lid){lid.style.transition='transform 0.5s ease';lid.style.transform='translateY(-28px) rotate(-25deg)'}
+    var lid=b.querySelector('.flap,.wood-lid');if(lid){lid.style.transition='transform 0.5s ease';lid.style.transform='translateY(-28px) rotate(-25deg)'}
     var dl=b.querySelector('.door-l'),dr=b.querySelector('.door-r'),tg=b.querySelector('.code-tag');
     if(dl){dl.style.transition='transform 0.5s ease';dl.style.transform='translateX(-35px)'}
     if(dr){dr.style.transition='transform 0.5s ease';dr.style.transform='translateX(35px)'}
@@ -103,23 +115,25 @@ document.getElementById('i-stage').style.display='none';
 if(b){b.style.transform='';b.style.boxShadow='';var lid=b.querySelector('.flap,.wood-lid');if(lid)lid.style.transform='';var dl=b.querySelector('.door-l'),dr=b.querySelector('.door-r'),tg=b.querySelector('.code-tag');if(dl)dl.style.transform='';if(dr)dr.style.transform='';if(tg)tg.style.opacity='1'}
 var w=document.getElementById('r-win'),trk=document.getElementById('r-trk');
 w.style.display='block';trk.innerHTML='';trk.style.transition='none';trk.style.transform='translateX(0)';
-var winItem=null;
-if(c.items.length>0){var tot=c.items.reduce(function(s,x){return s+x.w},0),r=Math.random()*tot;for(var k=0;k<c.items.length;k++){if(r<c.items[k].w){winItem=c.items[k];break}r-=c.items[k].w}}
-var cols=['#b0c3d9','#5e98d9','#4b69ff','#8847ff','#d32ce6','#eb4b4b'];
+var tot=c.items.reduce(function(s,x){return s+x.w},0),r=Math.random()*tot,winItem=c.items[0];
+for(var k=0;k<c.items.length;k++){if(r<c.items[k].w){winItem=c.items[k];break}r-=c.items[k].w}
 for(var i=0;i<35;i++){
 var it=document.createElement('div');it.className='r-itm';
-if(c.items.length>0){var obj=(i===28)?winItem:c.items[Math.floor(Math.random()*c.items.length)];it.style.borderBottom='4px solid '+obj.c;var im=document.createElement('img');im.className='m-img';im.src=obj.img;var sm=document.createElement('small');sm.innerText=obj.n;it.appendChild(im);it.appendChild(sm)}
-else{it.style.borderBottom='4px solid '+cols[i%6];var ic=document.createElement('b');ic.style.fontSize='32px';ic.innerText='❓';var sm=document.createElement('small');sm.innerText='#'+(i+1);it.appendChild(ic);it.appendChild(sm)}
-trk.appendChild(it);
+var obj=(i===28)?winItem:c.items[Math.floor(Math.random()*c.items.length)];
+it.style.borderBottom='4px solid '+obj.c;
+var sm=document.createElement('small');sm.innerText=obj.n;
+it.appendChild(mkPic(obj.img));it.appendChild(sm);trk.appendChild(it);
 }
 var dur=md==='fast'?1.2:4;
 setTimeout(function(){var off=(28*135)-(w.offsetWidth/2)+67;trk.style.transition='transform '+dur+'s cubic-bezier(.15,.85,.25,1)';trk.style.transform='translateX(-'+off+'px)'},50);
 setTimeout(function(){
-if(winItem){inv.push(winItem);upd();var rb=document.getElementById('res');rb.innerText='🎉 ['+winItem.rar+'] '+winItem.n+' ('+winItem.p+' 💰) ';var sb=document.createElement('button');sb.style.cssText='width:auto;padding:5px 10px;font-size:12px;background:var(--grn);margin-left:8px';sb.innerText='Продать';sb.onclick=function(){bal+=winItem.p;inv.pop();upd();rb.innerText='Продано за '+winItem.p+' 💰'};rb.appendChild(sb)}
-else{document.getElementById('res').innerText='✨ Открыто! (Скоро добавим мемы)'}
-lock=false;timer();
+inv.push(winItem);upd();
+var rb=document.getElementById('res');rb.innerText='🎉 ['+winItem.rar+'] '+winItem.n+' ('+winItem.p+' 💰) ';
+var sb=document.createElement('button');sb.style.cssText='width:auto;padding:5px 10px;font-size:12px;background:var(--grn);margin-left:8px';sb.innerText='Продать';
+sb.onclick=function(){if(lock)return;bal+=winItem.p;inv.pop();upd();rb.innerText='Продано за '+winItem.p+' 💰'};
+rb.appendChild(sb);lock=false;timer();
 },dur*1000+100);
 },md==='fast'?650:1100);
 }
 init();upd();
-  
+
