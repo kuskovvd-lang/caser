@@ -1,26 +1,27 @@
 .art-stage-3d{position:relative;display:flex;justify-content:center;align-items:center;padding:6px 0 2px;min-height:132px}
 .open-flash{position:absolute;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,#fff 15%,rgba(255,255,255,0) 70%);opacity:0;pointer-events:none;transform:scale(.2);z-index:15}
-.open-flash.boom{animation:flashBurst .55s ease-out forwards}
-@keyframes flashBurst{0%{opacity:1;transform:scale(.3)}50%{opacity:.95;transform:scale(2.3)}100%{opacity:0;transform:scale(2.9)}}
+.open-flash.boom{animation:flashBurst .65s ease-out forwards}
+@keyframes flashBurst{0%{opacity:1;transform:scale(.3)}50%{opacity:.95;transform:scale(2.4)}100%{opacity:0;transform:scale(3)}}
 
 .png-case-wrap{position:relative;width:154px;height:126px;display:flex;justify-content:center;align-items:center;transition:transform .25s ease}
-.png-case-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 16px rgba(0,0,0,.85));transition:transform .55s cubic-bezier(.22,1,.36,1)}
-.png-lid{clip-path:inset(0 0 55% 0);z-index:3;transform-origin:50% 45%}
-.png-base{clip-path:inset(44% 0 0 0);z-index:2}
-.png-inner-light{position:absolute;top:36%;left:14%;right:14%;height:24px;border-radius:50%;background:radial-gradient(ellipse at center,#fff 20%,var(--cc,#fbbf24) 65%,transparent 100%);filter:blur(6px);opacity:0;transform:scale(.4);transition:all .45s ease;z-index:2}
+.png-case-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 16px rgba(0,0,0,.85));transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.png-lid{clip-path:inset(0 0 54% 0);z-index:3;transform-origin:50% 45%}
+.png-base{clip-path:inset(45% 0 0 0);z-index:2}
+.png-inner-light{position:absolute;top:34%;left:10%;right:10%;height:34px;border-radius:50%;background:radial-gradient(ellipse at center,#fff 25%,var(--cc,#fbbf24) 65%,transparent 100%);filter:blur(6px);opacity:0;transform:scale(.4);transition:all .4s ease;z-index:2}
 
-.is-open .png-lid{transform:translateY(-24px) rotate(-13deg) scale(1.05)}
-.is-open .png-base{transform:translateY(4px)}
-.is-open .png-inner-light{opacity:1;transform:scale(1.25)}
+.is-open .png-lid{transform:translateY(-34px) rotate(-16deg) scale(1.06) !important}
+.is-open .png-base{transform:translateY(6px) !important}
+.is-open .png-inner-light{opacity:1 !important;transform:scale(1.45) !important}
 
 .svg-case-wrap{width:168px;height:122px;display:flex;justify-content:center;align-items:center;transition:transform .25s ease}
 .case-svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 10px 14px rgba(0,0,0,.75))}
 .card:hover .svg-case-wrap,.card:hover .png-case-wrap{transform:translateY(-5px) scale(1.06)}
 
-.case-svg g,.case-svg rect,.case-svg path{transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .45s ease}
+.case-svg g,.case-svg rect,.case-svg path{transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .45s ease}
 .inner-glow{opacity:0}
 .is-open .inner-glow{opacity:1}
-.is-open .lid-up{transform:translateY(-24px) rotate(-8deg)}
+.is-open .lid-up{transform:translateY(-28px) rotate(-10deg)}
+.is-open .latch-drop{transform:translateY(28px) rotate(25deg);opacity:0}
 .is-open .flap-l{transform:translate(-26px,-14px) rotate(-35deg)}
 .is-open .flap-r{transform:translate(26px,-14px) rotate(35deg)}
 .is-open .tape-strip{opacity:0;transform:scaleY(0)}
