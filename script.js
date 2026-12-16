@@ -46,7 +46,7 @@ function insp(id) {
   document.getElementById('list-view').style.display = 'none';
   document.getElementById('insp-view').style.display = 'block';
   document.getElementById('i-name').innerText = c.n;
-  document.getElementById('i-type').innerText = c.t === 'box' ? 'БЕСПЛАТНЫЙ ДРОП' : (c.t === 'wood' ? 'ДЕРЕВЯННЫЙ КЕЙС' : 'КОНТЕЙНЕР');
+  document.getElementById('i-type').innerText = c.t === 'box' ? 'БЕСПЛАТНЫЙ ДРОП' : (c.t === 'wood' ? 'ДЕРЕВЯННЫЙ КЕЙС' : 'ТЕМАТИЧЕСКИЙ КЕЙС');
   if (c.id === 'free') {
     setQty(1);
     document.getElementById('qty-bar').style.display = 'none';
@@ -187,32 +187,41 @@ function spin() {
   document.getElementById('i-stage').style.display = 'block';
   document.getElementById('open-btn').style.display = 'none';
   document.getElementById('res').innerHTML = '<b>Вскрываем замок...</b>';
+
   var b = document.getElementById('big-box');
+  var st = document.getElementById('big-stage');
+  var fl = st ? st.querySelector('.open-flash') : null;
+  if (fl) fl.classList.remove('boom');
+
+  var shakeStep = md === 'fast' ? 90 : 150;
+  var openMoment = md === 'fast' ? 280 : 460;
+  var totalIntro = md === 'fast' ? 850 : 1450;
+
   if (b) {
-    b.style.transition = 'transform 0.25s ease';
-    b.style.transform = 'scale(1.15) rotate(-8deg)';
-    setTimeout(function() { b.style.transform = 'scale(1.2) rotate(8deg)'; }, 200);
+    b.classList.remove('is-open');
+    b.style.transition = 'transform 0.14s ease, filter 0.3s ease';
+    b.style.transform = 'scale(1.08) rotate(-6deg)';
+    b.style.filter = 'drop-shadow(0 0 18px ' + c.c + ')';
+    setTimeout(function() { b.style.transform = 'scale(1.15) rotate(6deg)'; }, shakeStep);
+    setTimeout(function() { b.style.transform = 'scale(1.2) rotate(-4deg)'; }, shakeStep * 2);
     setTimeout(function() {
-      b.style.transform = 'scale(1.1) rotate(0deg)';
-      var lid = b.querySelector('.flap,.wood-lid');
-      if (lid) lid.style.transform = 'translateY(-28px) rotate(-25deg)';
-      var dl = b.querySelector('.door-l'), dr = b.querySelector('.door-r'), tg = b.querySelector('.code-tag');
-      if (dl) dl.style.transform = 'translateX(-35px)';
-      if (dr) dr.style.transform = 'translateX(35px)';
-      if (tg) tg.style.opacity = '0';
-    }, 400);
+      b.style.transform = 'scale(1.24) rotate(0deg)';
+      b.style.filter = 'drop-shadow(0 0 28px #fff)';
+      b.classList.add('is-open');
+      if (fl) fl.classList.add('boom');
+      document.getElementById('res').innerHTML = '<b>✨ Открыто!</b>';
+    }, openMoment);
   }
+
   setTimeout(function() {
     document.getElementById('i-stage').style.display = 'none';
     if (b) {
+      b.classList.remove('is-open');
       b.style.transform = '';
-      var lid = b.querySelector('.flap,.wood-lid');
-      if (lid) lid.style.transform = '';
-      var dl = b.querySelector('.door-l'), dr = b.querySelector('.door-r'), tg = b.querySelector('.code-tag');
-      if (dl) dl.style.transform = '';
-      if (dr) dr.style.transform = '';
-      if (tg) tg.style.opacity = '1';
+      b.style.filter = '';
     }
+    if (fl) fl.classList.remove('boom');
+
     var isMulti = count > 1;
     rz.className = isMulti ? 'multi' : '';
     rz.style.display = isMulti ? 'grid' : 'block';
@@ -279,8 +288,8 @@ function spin() {
       var sum = 0;
       winners.forEach(function(item) {
         sum += item.p;
-        var card = document.createElement('div');
-        card.className = 'drop-card' + (item.w <= 1 ? ' top-card' : '');card.style.borderColor = item.c;
+        var card = document.createElement('div');card.className = 'drop-card' + (item.w <= 1 ? ' top-card' : '');
+card.style.borderColor = item.c;
 if (item.w <= 1) {
 var td = document.createElement('div');
 td.style.cssText = 'color:#f59e0b;font-weight:900;font-size:11px;margin-bottom:2px';
@@ -329,7 +338,7 @@ rb.appendChild(acts);
 lock = false;
 timer();
 }, (dur * 1000) + (hasTop ? 850 : 150));
-}, md === 'fast' ? 600 : 1050);
+}, totalIntro);
 }
 init();
 upd();
