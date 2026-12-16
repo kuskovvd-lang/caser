@@ -19,13 +19,13 @@ function mkCustom(n0,p0,n1,p1,n2,p2,n3,p3,n4,p4,n5,p5) {
 }
 
 var list = new Array(
-  {id:'free',n:'Коробка с мемами',t:'box',p:0,c:'#10b981',items:mkCustom('Стикерпак',50,'Базовый мем',90,'Смешнявка',150,'Годнота',250,'Золотой фонд',450,'Хрупкий артефакт',900)},
-  {id:'c1',n:'Мохнатый кейс',t:'furry',p:500,c:'#d97706',items:mkCustom('Грустный хомяк',220,'Кот в шоке',340,'Лягушка Пепе',450,'Собака-подозревака',750,'Поп-кэт',1500,'Бу! Испугался?',3500)},
-  {id:'c2',n:'Кейс Анонимус',t:'anon',p:1200,c:'#e5e7eb',items:mkCustom('Школьник в маске',550,'Мы не прощаем',800,'Анонимус-банан',1100,'Хакер с Нокией',1800,'Анонимус-пельмень',3500,'Легенда в маске',8500)},
-  {id:'c3',n:'Кейс 2021',t:'y2021',p:2500,c:'#ef4444',items:mkCustom('Красный Амогус',1150,'Мемный Поп-ит',1700,'Мистер Исключительный',2300,'Пельмени Шлёпы',3600,'Большой Шлёпа',7200,'Гигачад',17500)},
-  {id:'c4',n:'Brainrot-кейс',t:'brainrot',p:3800,c:'#a855f7',items:mkCustom('Скибиди-голова',1750,'Лирили Ларила',2600,'Бомбардиро Крокодило',3500,'Тралалело Тралала',5400,'Тунг Тунг Сахур',11000,'La Grande Combinasion',26000)},
-  {id:'c5',n:'Олдскул-кейс',t:'old',p:5000,c:'#f59e0b',items:mkCustom('Упоротый лис',2000,'Язь здоровенный',3400,'Ничоси!',4600,'Доге классический',7000,'Дрейк одобряет',14500,'Trollface',35000)},
-  {id:'wood',n:'Деревянный ящик',t:'wood',p:7000,c:'#d97706',items:woodItems}
+  {id:'free',n:'Коробка с мемами',t:'box',img:'',p:0,c:'#10b981',items:mkCustom('Стикерпак',50,'Базовый мем',90,'Смешнявка',150,'Годнота',250,'Золотой фонд',450,'Хрупкий артефакт',900)},
+  {id:'c1',n:'Мохнатый кейс',t:'furry',img:'4494.png',p:500,c:'#d97706',items:mkCustom('Грустный хомяк',220,'Кот в шоке',340,'Лягушка Пепе',450,'Собака-подозревака',750,'Поп-кэт',1500,'Бу! Испугался?',3500)},
+  {id:'c2',n:'Кейс Анонимус',t:'anon',img:'4493.png',p:1200,c:'#e5e7eb',items:mkCustom('Школьник в маске',550,'Мы не прощаем',800,'Анонимус-банан',1100,'Хакер с Нокией',1800,'Анонимус-пельмень',3500,'Легенда в маске',8500)},
+  {id:'c3',n:'Кейс 2021',t:'y2021',img:'',p:2500,c:'#ef4444',items:mkCustom('Красный Амогус',1150,'Мемный Поп-ит',1700,'Мистер Исключительный',2300,'Пельмени Шлёпы',3600,'Большой Шлёпа',7200,'Гигачад',17500)},
+  {id:'c4',n:'Brainrot-кейс',t:'brainrot',img:'',p:3800,c:'#a855f7',items:mkCustom('Скибиди-голова',1750,'Лирили Ларила',2600,'Бомбардиро Крокодило',3500,'Тралалело Тралала',5400,'Тунг Тунг Сахур',11000,'La Grande Combinasion',26000)},
+  {id:'c5',n:'Олдскул-кейс',t:'old',img:'',p:5000,c:'#f59e0b',items:mkCustom('Упоротый лис',2000,'Язь здоровенный',3400,'Ничоси!',4600,'Доге классический',7000,'Дрейк одобряет',14500,'Trollface',35000)},
+  {id:'wood',n:'Деревянный ящик',t:'wood',img:'4495.png',p:7000,c:'#d97706',items:woodItems}
 );
 
 function mkPic(src,cls) {
@@ -37,55 +37,6 @@ function mkPic(src,cls) {
   var dv = document.createElement('div');
   dv.className = 'no-img'; dv.innerText = '🖼️';
   return dv;
-}
-
-function addParts(parent,arr) {
-  arr.forEach(function(k) {
-    var s = document.createElement('div');
-    s.className = k;
-    parent.appendChild(s);
-  });
-}
-
-function art(c,big) {
-  var wrap = document.createElement('div');
-  wrap.className = 'art-stage-3d';
-  var d = document.createElement('div');
-  if (big) d.id = 'big-box';
-
-  if (c.t === 'box') {
-    d.className = 'box-art';
-    addParts(d,new Array('box-top','box-side','flap','box-tape','box-barcode'));
-    var fr = document.createElement('div'); fr.className = 'fragile-tag'; fr.innerText = '🍷 ХРУПКОЕ'; d.appendChild(fr);
-  } else if (c.t === 'furry') {
-    d.className = 'furry-art';
-    addParts(d,new Array('furry-top','furry-side','ear ear-l','ear ear-r','fur-tufts','furry-collar'));
-    var paw = document.createElement('div'); paw.className = 'paw-tag'; paw.innerText = '🐾'; d.appendChild(paw);
-  } else if (c.t === 'anon') {
-    d.className = 'anon-art';
-    addParts(d,new Array('anon-top','anon-side','door door-l','door door-r'));
-    var mask = document.createElement('div'); mask.className = 'anon-mask';
-    addParts(mask,new Array('m-brow-l','m-brow-r','m-eye-l','m-eye-r','m-cheek-l','m-cheek-r','m-stache','m-beard'));
-    d.appendChild(mask);
-  } else if (c.t === 'y2021') {
-    d.className = 'y21-art';
-    addParts(d,new Array('y21-top','y21-side','y21-pack','y21-visor'));
-    var tg = document.createElement('div'); tg.className = 'y21-tag'; tg.innerText = '2021'; d.appendChild(tg);
-  } else if (c.t === 'brainrot') {
-    d.className = 'br-art';
-    addParts(d,new Array('br-top','br-side','br-p1','br-p2','br-bat','br-shoe'));
-    var btg = document.createElement('div'); btg.className = 'br-tag'; btg.innerText = 'COMBINASION'; d.appendChild(btg);
-  } else if (c.t === 'old') {
-    d.className = 'old-art';
-    addParts(d,new Array('old-top','old-side','old-screen','old-disk'));
-    var tr = document.createElement('div'); tr.className = 'troll-badge'; tr.innerText = '😈 TROLL'; d.appendChild(tr);
-  } else {
-    d.className = 'wood-art';
-    addParts(d,new Array('wood-top','wood-side','wood-lid','wood-plank','wood-lock'));
-  }
-
-  wrap.appendChild(d);
-  return wrap;
 }
 
 function renderInvGrid() {
