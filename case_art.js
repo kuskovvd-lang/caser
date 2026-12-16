@@ -9,21 +9,6 @@ function getCaseSVG(t) {
     '<linearGradient id="gGlow" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/><stop offset="100%" stop-color="#fbbf24" stop-opacity="0.2"/></linearGradient>' +
     '</defs>';
 
-  if (t === 'box') {
-    return svgBox(defs +
-      '<rect x="26" y="34" width="128" height="78" rx="4" fill="#b47b44" stroke="#5c3716" stroke-width="3"/>' +
-      '<rect x="30" y="38" width="120" height="70" fill="url(#gGlow)" class="inner-glow"/>' +
-      '<rect x="26" y="46" width="128" height="66" rx="4" fill="#c9915b" stroke="#5c3716" stroke-width="3"/>' +
-      '<rect x="36" y="82" width="44" height="18" rx="2" fill="#fff" stroke="#dc2626" stroke-width="2"/>' +
-      '<text x="58" y="94" font-size="8" font-weight="900" fill="#dc2626" text-anchor="middle">ХРУПКОЕ</text>' +
-      '<rect x="118" y="84" width="24" height="14" fill="#fff" stroke="#111" stroke-width="1"/>' +
-      '<path d="M121 86v10M125 86v10M128 86v10M133 86v10M138 86v10" stroke="#111" stroke-width="1.5"/>' +
-      '<g class="flap-l"><rect x="24" y="28" width="66" height="20" rx="3" fill="#deb081" stroke="#5c3716" stroke-width="2.5"/></g>' +
-      '<g class="flap-r"><rect x="90" y="28" width="66" height="20" rx="3" fill="#d19d6b" stroke="#5c3716" stroke-width="2.5"/></g>' +
-      '<rect x="82" y="27" width="16" height="44" fill="#fef3c7" opacity="0.65" class="tape-strip"/>'
-    );
-  }
-
   if (t === 'y2021') {
     return svgBox(defs +
       '<rect x="16" y="44" width="16" height="52" rx="6" fill="#991b1b" stroke="#fca5a5" stroke-width="2.5"/>' +
@@ -57,21 +42,40 @@ function getCaseSVG(t) {
     );
   }
 
+  if (t === 'old') {
+    return svgBox(defs +
+      '<path d="M68 26V15h44v11" fill="none" stroke="url(#gGold)" stroke-width="6" stroke-linecap="round"/>' +
+      '<rect x="22" y="26" width="136" height="88" rx="8" fill="#78350f" stroke="#fef08a" stroke-width="3"/>' +
+      '<rect x="28" y="32" width="124" height="76" rx="5" fill="url(#gGlow)" class="inner-glow"/>' +
+      '<g class="safe-door">' +
+        '<rect x="24" y="28" width="132" height="84" rx="7" fill="url(#gGold)" stroke="#78350f" stroke-width="3"/>' +
+        '<rect x="36" y="38" width="84" height="44" rx="5" fill="#3b82f6" stroke="#e5e7eb" stroke-width="2.5"/>' +
+        '<path d="M37 68 Q60 62 78 68 T119 66 V81 H37 Z" fill="#22c55e"/>' +
+        '<ellipse cx="78" cy="58" rx="18" ry="13" fill="#fff" stroke="#111" stroke-width="2"/>' +
+        '<path d="M67 54c4-3 8-3 10 0M81 54c4-3 8-3 10 0" fill="none" stroke="#111" stroke-width="2"/>' +
+        '<path d="M66 61 Q78 69 90 61 Q78 65 66 61 Z" fill="#111"/>' +
+        '<rect x="126" y="42" width="20" height="22" rx="2" fill="#1e3a8a" stroke="#fff" stroke-width="1.5"/>' +
+        '<rect x="64" y="88" width="52" height="16" rx="4" fill="#111827" stroke="#fef08a" stroke-width="1.5"/>' +
+        '<text x="90" y="99" font-size="9" font-weight="900" fill="#fde047" text-anchor="middle">OLDSCHOOL</text>' +
+      '</g>'
+    );
+  }
+
   return svgBox(defs +
-    '<path d="M68 26V15h44v11" fill="none" stroke="url(#gGold)" stroke-width="6" stroke-linecap="round"/>' +
-    '<rect x="22" y="26" width="136" height="88" rx="8" fill="#78350f" stroke="#fef08a" stroke-width="3"/>' +
-    '<rect x="28" y="32" width="124" height="76" rx="5" fill="url(#gGlow)" class="inner-glow"/>' +
-    '<g class="safe-door">' +
-      '<rect x="24" y="28" width="132" height="84" rx="7" fill="url(#gGold)" stroke="#78350f" stroke-width="3"/>' +
-      '<rect x="36" y="38" width="84" height="44" rx="5" fill="#3b82f6" stroke="#e5e7eb" stroke-width="2.5"/>' +
-      '<path d="M37 68 Q60 62 78 68 T119 66 V81 H37 Z" fill="#22c55e"/>' +
-      '<ellipse cx="78" cy="58" rx="18" ry="13" fill="#fff" stroke="#111" stroke-width="2"/>' +
-      '<path d="M67 54c4-3 8-3 10 0M81 54c4-3 8-3 10 0" fill="none" stroke="#111" stroke-width="2"/>' +
-      '<path d="M66 61 Q78 69 90 61 Q78 65 66 61 Z" fill="#111"/>' +
-      '<rect x="126" y="42" width="20" height="22" rx="2" fill="#1e3a8a" stroke="#fff" stroke-width="1.5"/>' +
-      '<rect x="131" y="43" width="10" height="7" fill="#e5e7eb"/>' +
-      '<rect x="64" y="88" width="52" height="16" rx="4" fill="#111827" stroke="#fef08a" stroke-width="1.5"/>' +
-      '<text x="90" y="99" font-size="9" font-weight="900" fill="#fde047" text-anchor="middle">OLDSCHOOL</text>' +
+    '<rect x="24" y="32" width="132" height="82" rx="6" fill="#451a03" stroke="#291303" stroke-width="3"/>' +
+    '<rect x="30" y="38" width="120" height="70" rx="4" fill="url(#gGlow)" class="inner-glow"/>' +
+    '<rect x="26" y="48" width="128" height="64" rx="4" fill="#7c4418" stroke="#3b1d06" stroke-width="3"/>' +
+    '<path d="M28 68h124M28 90h124" stroke="#3b1d06" stroke-width="2.5"/>' +
+    '<polygon points="28,56 152,96 152,108 28,68" fill="#9a5b25" stroke="#3b1d06" stroke-width="2.5"/>' +
+    '<g class="lid-up">' +
+      '<rect x="22" y="28" width="136" height="22" rx="5" fill="#9a5b25" stroke="#3b1d06" stroke-width="3"/>' +
+      '<ellipse cx="42" cy="24" rx="10" ry="5" fill="#22c55e" stroke="#14532d" stroke-width="1.5" transform="rotate(-25 42 24)"/>' +
+      '<ellipse cx="56" cy="26" rx="9" ry="4.5" fill="#4ade80" stroke="#14532d" stroke-width="1.5" transform="rotate(15 56 26)"/>' +
+    '</g>' +
+    '<g class="latch-drop">' +
+      '<path d="M84 72v-7a6 6 0 0 1 12 0v7" fill="none" stroke="url(#gMetal)" stroke-width="3.5"/>' +
+      '<rect x="80" y="72" width="20" height="18" rx="4" fill="url(#gGold)" stroke="#451a03" stroke-width="2.5"/>' +
+      '<circle cx="90" cy="80" r="2.5" fill="#451a03"/>' +
     '</g>'
   );
 }
@@ -116,3 +120,4 @@ function art(c, big) {
   wrap.appendChild(box);
   return wrap;
 }
+
